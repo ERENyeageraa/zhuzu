@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>于是我驻足 痛定思痛</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@200;300;400&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+*:focus,*:focus-visible{outline:none;}
+
+/* ===== 主题变量：默认深色，body.light 切浅色 ===== */
+:root{
+  --bg:#000;
+  --ink:#fff;
+  --ink-strong:#fff;
+  --ink-2:rgba(255,255,255,.72);
+  --ink-3:rgba(255,255,255,.55);
+  --ink-4:rgba(255,255,255,.4);
+  --ink-5:rgba(255,255,255,.34);
+  --ink-6:rgba(255,255,255,.26);
+  --glass:rgba(255,255,255,.09);
+  --glass-2:rgba(255,255,255,.13);
+  --glass-3:rgba(255,255,255,.2);
+  --line:rgba(255,255,255,.18);
+  --line-2:rgba(255,255,255,.14);
+  --line-3:rgba(255,255,255,.26);
+  --inset-hi:rgba(255,255,255,.22);
+  --inset-lo:rgba(255,255,255,.05);
+  --shadow:0 10px 40px rgba(0,0,0,.55);
+  --shadow-lg:0 30px 90px rgba(0,0,0,.7);
+  --shadow-md:0 14px 36px rgba(0,0,0,.5);
+  --overlay:rgba(0,0,0,.34);
+  --overlay-strong:rgba(0,0,0,.62);
+  --flash:rgba(255,255,255,.38);
+  --snow:rgba(255,255,255,1);
+  --btn-ink:#151515;
+  --btn-bg:rgba(255,255,255,.88);
+}
+body.light{
+  --bg:#ffffff;
+  --ink:#1a1a1a;
+  --ink-strong:#111;
+  --ink-2:rgba(26,26,26,.78);
+  --ink-3:rgba(26,26,26,.6);
+  --ink-4:rgba(26,26,26,.45);
+  --ink-5:rgba(26,26,26,.4);
+  --ink-6:rgba(26,26,26,.32);
+  --glass:rgba(255,255,255,.62);
+  --glass-2:rgba(255,255,255,.82);
+  --glass-3:rgba(255,255,255,.95);
+  --line:rgba(0,0,0,.12);
+  --line-2:rgba(0,0,0,.09);
+  --line-3:rgba(0,0,0,.22);
+  --inset-hi:rgba(255,255,255,.7);
+  --inset-lo:rgba(0,0,0,.04);
+  --shadow:0 10px 40px rgba(0,0,0,.14);
+  --shadow-lg:0 30px 90px rgba(0,0,0,.18);
+  --shadow-md:0 14px 36px rgba(0,0,0,.16);
+  --overlay:rgba(255,255,255,.34);
+  --overlay-strong:rgba(255,255,255,.55);
+  --flash:rgba(0,0,0,.16);
+  --snow:rgba(120,120,120,1);
+  --btn-ink:#fff;
+  --btn-bg:rgba(30,30,30,.9);
+}
+
+button{outline:none;-webkit-tap-highlight-color:transparent;}
+button:focus{outline:none;}
+button:focus-visible{outline:1px solid var(--line-3);outline-offset:3px;}
+
+html,body{height:100%;}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .6s cubic-bezier(.22,.68,0,1),color .6s cubic-bezier(.22,.68,0,1);
+}
+
+#snow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* 中央内容 */
+.stage{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 24px;
+}
+
+/* 大字 */
+.line{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-weight:400;
+  font-size:clamp(26px,4.6vw,58px);
+  line-height:1.7;
+  letter-spacing:.06em;
+  color:var(--ink);
+  text-shadow:0 0 40px rgba(128,128,128,.18);
+  white-space:nowrap;
+}
+
+/* 首页提示小字 */
+.stage-tip{
+  margin-bottom:clamp(16px,3vh,28px);
+  font-size:clamp(10px,1.2vw,12px);
+  letter-spacing:.22em;
+  color:var(--ink-5);
+  white-space:nowrap;
+}
+
+/* 英文小字 */
+.en{
+  margin-top:clamp(14px,2.2vh,22px);
+  font-size:clamp(10px,1.05vw,12.5px);
+  letter-spacing:.26em;
+  color:var(--ink-5);
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* iOS 气泡 */
+.bubble{
+  margin-top:clamp(34px,6vh,58px);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(11px,1.6vw,14px) clamp(24px,3.2vw,36px);
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line-2);
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--inset-hi),
+    inset 0 -1px 0 var(--inset-lo),
+    var(--shadow);
+  color:var(--ink-3);
+  font-size:clamp(12px,1.25vw,14px);
+  letter-spacing:.24em;
+  cursor:pointer;
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  transition:background .6s cubic-bezier(.22,.68,0,1),
+             color .6s cubic-bezier(.22,.68,0,1),
+             border-color .6s cubic-bezier(.22,.68,0,1),
+             transform .6s cubic-bezier(.22,.68,0,1);
+  user-select:none;
+}
+
+.bubble:hover{
+  background:var(--glass-2);
+  border-color:var(--line-3);
+  color:var(--ink-strong);
+  transform:translateY(-2px);
+}
+.bubble:active{transform:scale(.98);}
+
+/* 入场：淡入 + 微微自下而上 */
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  filter:blur(8px);
+  animation:rise 1.5s cubic-bezier(.22,.68,0,1) forwards;
+}
+.reveal.d1{animation-delay:.25s;}
+.reveal.d2{animation-delay:.95s;}
+.reveal.d3{animation-delay:1.45s;}
+
+@keyframes rise{
+  0%{opacity:0;transform:translateY(26px);filter:blur(8px);}
+  60%{filter:blur(0);}
+  100%{opacity:1;transform:translateY(0);filter:blur(0);}
+}
+
+/* ===================== 选择层 ===================== */
+#overlay{
+  position:fixed;inset:0;z-index:6;
+  display:grid;place-items:center;
+  padding:22px;
+  background:var(--overlay);
+  backdrop-filter:blur(10px) saturate(120%);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);
+  opacity:0;pointer-events:none;
+  transition:opacity .8s cubic-bezier(.22,.68,0,1);
+}
+#overlay.on{opacity:1;pointer-events:auto;}
+
+.panel{
+  width:min(460px,100%);
+  padding:clamp(26px,4.2vw,38px) clamp(22px,4vw,34px);
+  border-radius:26px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(34px) saturate(170%);
+  -webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 var(--inset-hi),
+    inset 0 -1px 0 var(--inset-lo),
+    var(--shadow-lg);
+  opacity:0;
+  transform:translateY(16px) scale(.965);
+  filter:blur(6px);
+  transition:opacity .85s cubic-bezier(.22,.68,0,1),
+             transform .85s cubic-bezier(.22,.68,0,1),
+             filter .85s cubic-bezier(.22,.68,0,1);
+}
+#overlay.on .panel{
+  opacity:1;transform:none;filter:blur(0);
+}
+
+.q{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(16px,2.2vw,20px);
+  line-height:1.95;
+  letter-spacing:.05em;
+  color:var(--ink-strong);
+  text-align:center;
+  text-wrap:balance;
+}
+
+.sep{
+  height:1px;width:100%;
+  background:linear-gradient(90deg,transparent,var(--line),transparent);
+  margin:clamp(20px,3vw,26px) 0;
+}
+
+.options{display:flex;flex-direction:column;gap:10px;}
+
+.opt{
+  display:flex;align-items:center;gap:14px;
+  width:100%;
+  padding:13px 16px;
+  border-radius:15px;
+  background:var(--glass);
+  border:1px solid var(--line-2);
+  color:var(--ink-2);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12.5px,1.35vw,13.5px);
+  letter-spacing:.14em;
+  cursor:pointer;
+  text-align:left;
+  opacity:0;
+  transform:translateY(10px);
+  transition:background .5s cubic-bezier(.22,.68,0,1),
+             border-color .5s cubic-bezier(.22,.68,0,1),
+             color .5s cubic-bezier(.22,.68,0,1),
+             transform .5s cubic-bezier(.22,.68,0,1),
+             opacity .6s cubic-bezier(.22,.68,0,1);
+}
+#overlay.on .opt{opacity:1;transform:none;}
+#overlay.on .opt:nth-child(1){transition-delay:.30s;}
+#overlay.on .opt:nth-child(2){transition-delay:.42s;}
+
+.opt .key{
+  flex:none;
+  width:23px;height:23px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid var(--line);
+  font-size:10.5px;
+  letter-spacing:0;
+  color:var(--ink-3);
+  transition:border-color .45s,color .45s;
+}
+.opt .label{letter-spacing:.16em;}
+.opt .side{
+  margin-left:auto;
+  font-size:10px;letter-spacing:.16em;color:var(--ink-6);
+}
+
+.opt:hover{
+  background:var(--glass-2);
+  border-color:var(--line-3);
+  color:var(--ink-strong);
+  transform:translateX(3px);
+}
+.opt:hover .key{border-color:var(--line-3);color:var(--ink-strong);}
+.opt:active{transform:translateX(3px) scale(.99);}
+
+/* B 选项反馈气泡：我会给你时间思考 */
+.wait-tip{
+  position:fixed;inset:0;z-index:9;
+  display:grid;place-items:center;padding:24px;
+  background:var(--overlay-strong);
+  backdrop-filter:blur(10px) saturate(120%);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);
+  opacity:0;pointer-events:none;
+  transition:opacity .7s cubic-bezier(.22,.68,0,1);
+}
+.wait-tip.on{opacity:1;pointer-events:auto;}
+.wait-tip .tip{
+  max-width:min(420px,100%);
+  padding:clamp(20px,3.2vw,28px) clamp(24px,4vw,34px);
+  border-radius:24px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(34px) saturate(170%);
+  -webkit-backdrop-filter:blur(34px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--inset-hi),var(--shadow-lg);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(14px,1.85vw,17px);
+  letter-spacing:.08em;line-height:1.9;
+  color:var(--ink-strong);
+  text-align:center;
+  transform:translateY(-30px);
+  filter:blur(6px);
+  transition:opacity .7s cubic-bezier(.22,.68,0,1),
+             transform .7s cubic-bezier(.22,.68,0,1),
+             filter .7s cubic-bezier(.22,.68,0,1);
+}
+.wait-tip.on .tip{opacity:1;transform:none;filter:blur(0);}
+/* 离开：从上往下淡出 */
+.wait-tip.leaving .tip{
+  opacity:0;transform:translateY(40px);filter:blur(6px);
+}
+.wait-tip.leaving{opacity:0;}
+
+/* 选中反馈 */
+.opt.picked{
+  background:var(--glass-3);
+  border-color:var(--line-3);
+  color:var(--ink-strong);
+}
+.opt.picked .key{border-color:var(--line-3);color:var(--ink-strong);}
+
+/* 右上角控制组：音乐开关 + 深浅切换 */
+.ctrl-row{
+  position:fixed;top:18px;right:18px;z-index:999;
+  display:flex;gap:10px;
+  transition:opacity .35s ease;
+}
+body.doc-open .ctrl-row{opacity:0;pointer-events:none;}
+.music-toggle,.theme-toggle{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--glass);
+  border:1px solid var(--line-2);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  color:var(--ink-strong);
+  cursor:pointer;
+  transition:background .5s,color .5s,border-color .5s,transform .5s;
+}
+.music-toggle:hover,.theme-toggle:hover{background:var(--glass-2);color:var(--ink-strong);border-color:var(--line-3);}
+.music-toggle.paused{color:var(--ink-3);}
+.music-toggle.paused:hover{color:var(--ink-3);}
+.music-toggle:active,.theme-toggle:active{transform:scale(.88);transition:transform .12s ease;}
+.music-toggle svg,.theme-toggle svg{width:17px;height:17px;display:block;}
+.music-toggle .ico-off{display:none;}
+.music-toggle.paused .ico-on{display:none;}
+.music-toggle.paused .ico-off{display:block;}
+.theme-toggle .ico-moon{display:block;}
+.theme-toggle .ico-sun{display:none;}
+body.light .theme-toggle .ico-moon{display:none;}
+body.light .theme-toggle .ico-sun{display:block;}
+
+/* ===================== 长按音乐键弹出的控制面板 ===================== */
+.music-panel{
+  position:fixed;top:66px;right:18px;z-index:1000;
+  width:236px;
+  padding:14px 16px;
+  border-radius:24px;
+  background:var(--glass);
+  border:1px solid var(--line-2);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:0 18px 48px rgba(0,0,0,.28);
+  display:flex;flex-direction:column;gap:14px;
+  opacity:0;transform:translateY(-10px) scale(.92);
+  transform-origin:top right;
+  pointer-events:none;
+  transition:opacity .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.music-panel.on{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+.mp-row{display:flex;align-items:center;gap:10px;}
+.mp-switch{
+  padding:10px 14px;border-radius:999px;
+  background:var(--glass-2);border:1px solid var(--line-2);
+  cursor:pointer;transition:background .3s;
+}
+.mp-switch:active{transform:scale(.97);}
+.mp-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-strong);flex:none;}
+.mp-label{font-size:13px;color:var(--ink-strong);flex:1;}
+.mp-track{font-size:12px;color:var(--ink-3);}
+/* 从切换歌曲气泡延伸展开的曲目大框，与气泡连成一体 */
+.mp-tracklist{
+  overflow:hidden;max-height:0;opacity:0;
+  transform:translateY(-6px) scale(.96);transform-origin:top center;
+  transition:max-height .34s ease,opacity .3s ease,transform .34s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;
+  margin:-14px 0 0 0;           /* 抵消面板 gap，贴住气泡底部 */
+  border-radius:0 0 16px 16px;
+  border:1px solid var(--line-2);border-top:0;
+  background:var(--glass-2);
+}
+.mp-tracklist.on{max-height:160px;opacity:1;transform:translateY(0) scale(1);}
+/* 展开时气泡底部圆角收平，与大框连成一体 */
+.mp-switch.expanded{border-radius:14px 14px 0 0;}
+.mp-track-item{
+  padding:11px 16px;
+  font-size:13px;color:var(--ink-strong);cursor:pointer;
+  transition:background .3s;position:relative;
+}
+.mp-track-item:active{background:var(--glass);}
+/* 曲目之间：一道横线分隔 */
+.mp-track-item + .mp-track-item{border-top:1px solid var(--line-2);}
+.mp-track-item + .mp-track-item::before{content:none;}
+.mp-track-item + .mp-track-item::after{content:none;}
+.mp-track-item.active{color:var(--ink-strong);background:var(--glass);}
+.mp-vol-head{width:22px;height:22px;flex:none;display:grid;place-items:center;color:var(--ink-strong);}
+.mp-vol-head svg{width:18px;height:18px;}
+.mp-slider-wrap{flex:1;position:relative;display:flex;align-items:center;}
+.mp-slider-wrap input[type=range]{
+  width:100%;height:4px;-webkit-appearance:none;appearance:none;
+  background:var(--line-3);border-radius:999px;outline:none;cursor:pointer;
+}
+.mp-slider-wrap input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;border:1px solid var(--line-3);
+  box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;
+}
+.mp-scale{
+  flex:none;
+  font-size:12px;color:var(--ink-strong);
+  background:var(--glass-2);border:1px solid var(--line-2);
+  border-radius:999px;padding:3px 10px;min-width:38px;text-align:center;
+}
+
+/* ===================== 小卡飘落展示 ===================== */
+.rz{
+  position:fixed;inset:0;z-index:12;
+  background:var(--bg);
+  overflow:hidden;
+  visibility:hidden;opacity:0;
+  transition:opacity .8s ease;
+}
+.rz.on{visibility:visible;opacity:1;}
+.rz-dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;}
+.rz-stage{position:absolute;inset:0;z-index:2;perspective:1700px;}
+.rz-card{
+  position:absolute;left:0;top:0;
+  width:190px;aspect-ratio:3/4;
+  transform-style:preserve-3d;
+  will-change:transform,filter;
+  transform-origin:center center;
+}
+.rz-tumble{position:absolute;inset:0;transform-style:preserve-3d;}
+.rz-face{
+  position:absolute;inset:0;border-radius:18px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid rgba(255,255,255,.3);
+}
+/* 正面：白色话术卡面，不透明 */
+.rz-face.face-front{
+  background:linear-gradient(165deg,#f5f7f8 0%,#e8ecee 100%);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:16px 13px;color:#262626;
+}
+/* 背面：用户给的冷凝玻璃素材原图，不透明 */
+.rz-face.face-back{
+  background:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YQn4bYnoKoOCecxSHN5cJFh3nYb') center/cover no-repeat;
+  transform:rotateY(180deg);
+}
+/* 贴近镜头的主卡：空白卡面 + 话术 + 上下英文 */
+.rz-card.rz-front{
+  background:linear-gradient(165deg,#f5f7f8 0%,#e8ecee 100%);
+  box-shadow:0 26px 52px rgba(0,0,0,.42), 0 8px 18px rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:18px;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:16px 13px;color:#262626;
+}
+body.light .rz-card.rz-front{
+  box-shadow:0 26px 52px rgba(0,0,0,.16), 0 8px 18px rgba(0,0,0,.1);
+  border:1px solid rgba(0,0,0,.1);
+}
+.rz-card .rz-top,
+.rz-card .rz-bot{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:10px;letter-spacing:.24em;text-align:center;
+  color:rgba(38,38,38,.58);
+}
+.rz-card .rz-mid{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(24px,6vw,30px);letter-spacing:.32em;text-indent:.32em;
+  color:#1c1c1c;
+}
+.rz-hero{width:min(72vw,300px);}
+/* 逼近阶段隐藏文字，只露空白卡面 */
+.rz-hero .rz-top,.rz-hero .rz-mid,.rz-hero .rz-bot{
+  transition:opacity .5s ease;
+}
+.rz-zoom-hide .rz-top,.rz-zoom-hide .rz-mid,.rz-zoom-hide .rz-bot{opacity:0;}
+.rz-hint{
+  position:absolute;bottom:46px;left:0;right:0;text-align:center;
+  z-index:0;
+  color:var(--ink-3);font-size:12px;letter-spacing:.34em;text-indent:.34em;
+  opacity:0;transition:opacity 1.2s ease;
+  pointer-events:none;
+}
+.rz.on .rz-hint{opacity:.8;transition-delay:3.2s;}
+/* 点主卡后贴镜铺满、整屏变白的过渡层 */
+.rz-whitout{
+  position:absolute;inset:0;z-index:30;background:#f5f7f8;
+  opacity:0;pointer-events:none;transition:opacity .7s ease;
+}
+.rz-whitout.on{opacity:1;}
+
+/* ===== 结尾页：由此寻找到我 ===== */
+.finale{
+  position:fixed;inset:0;z-index:150;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;
+  opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;
+}
+.finale.on{opacity:1;visibility:visible;}
+.finale-title{
+  position:absolute;top:40%;
+  transform:translateY(-50%);
+  left:0;right:0;text-align:center;
+  font-family:var(--serif,serif);
+  font-size:34px;letter-spacing:.12em;font-weight:600;
+  color:var(--ink-strong);
+  opacity:0;transform:translateY(-50%) translateY(18px);
+  transition:opacity 1.1s ease .25s,transform 1.1s ease .25s;
+}
+.finale.on .finale-title{opacity:1;transform:translateY(-50%) translateY(0);}
+.finale-copy{
+  position:absolute;top:calc(40% + 34px);
+  left:50%;transform:translateX(-50%) translateY(14px);
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:22px;
+  background:var(--glass-2);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  color:var(--ink-strong);font-size:15px;letter-spacing:.04em;
+  box-shadow:var(--shadow-md);
+  opacity:0;
+  transition:opacity 1s ease .9s,transform 1s ease .9s;
+  cursor:pointer;user-select:none;white-space:nowrap;
+}
+.finale.on .finale-copy{opacity:1;transform:translateX(-50%) translateY(0);}
+.finale-copy .copy-ico{font-size:16px;}
+.finale-copy.copied{background:var(--glass-3);}
+.finale-sub{
+  position:absolute;top:calc(40% + 88px);
+  left:0;right:0;text-align:center;
+  font-size:9px;letter-spacing:.06em;line-height:1.7;
+  color:var(--ink-5);
+  opacity:0;
+  transition:opacity 1s ease 1.3s;
+  user-select:none;
+}
+.finale.on .finale-sub{opacity:1;}
+/* 金山文档内嵌全屏层 */
+.doc-layer{
+  position:fixed;inset:0;z-index:200;background:#fff;
+  visibility:hidden;opacity:0;transition:opacity .4s ease;
+}
+.doc-layer.on{visibility:visible;opacity:1;}
+.doc-layer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.doc-close{
+  position:absolute;top:14px;right:14px;z-index:2;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(0,0,0,.55);color:#fff;border:0;
+  font-size:22px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ===================== 档案页（点击「是的」进入） ===================== */
+.profile{
+  position:fixed;inset:0;z-index:5;
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s ease;
+}
+.profile.on{visibility:visible;opacity:1;pointer-events:auto;}
+
+.bg-photo{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:100%;aspect-ratio:4/3;
+  background:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BGhebM9UxodhLixtJuJcmlMinNg') center/cover no-repeat;
+  filter:grayscale(.35) brightness(.92);
+}
+.bg-gradient{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0) 26%,
+    rgba(0,0,0,.35) 34%,
+    rgba(0,0,0,.78) 42%,
+    rgba(0,0,0,.97) 52%,
+    rgba(0,0,0,1) 62%);
+}
+body.light .bg-gradient{
+  background:linear-gradient(to bottom,
+    rgba(246,245,242,.12) 0%,
+    rgba(246,245,242,.45) 10%,
+    rgba(246,245,242,.78) 22%,
+    rgba(246,245,242,.96) 34%,
+    rgba(246,245,242,1) 46%,
+    rgba(246,245,242,1) 100%);
+}
+body.light .bg-photo{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 88%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 88%);
+}
+
+.p-body{
+  position:relative;z-index:2;
+  height:100%;
+  max-width:580px;margin:0 auto;
+  padding:clamp(48px,11vh,78px) 22px clamp(60px,12vh,90px);
+  display:flex;flex-direction:column;gap:clamp(22px,4vh,34px);
+}
+
+/* 头像 + 名字 + 顶部标签 */
+.p-head{
+  display:flex;align-items:center;gap:16px;
+  opacity:0;transform:translateY(10px);
+  transition:opacity 1s cubic-bezier(.22,.68,0,1),transform 1s cubic-bezier(.22,.68,0,1);
+}
+.profile.on .p-head{opacity:1;transform:none;}
+
+.p-avatar{
+  flex:none;
+  width:clamp(76px,18vw,96px);height:clamp(76px,18vw,96px);
+  border-radius:50%;
+  overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-md), inset 0 1px 0 var(--inset-hi);
+}
+.p-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+
+.p-id{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.p-name{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(18px,2.6vw,22px);letter-spacing:.08em;color:var(--ink-strong);
+  text-shadow:0 4px 22px rgba(0,0,0,.95),0 1px 6px rgba(0,0,0,.9),0 0 30px rgba(0,0,0,.8);
+}
+body.light .p-name{text-shadow:0 1px 12px rgba(0,0,0,.12);}
+.p-tags{display:flex;flex-wrap:wrap;gap:8px;}
+
+/* 通用小气泡 */
+.ptag{
+  display:inline-flex;align-items:center;
+  padding:9px 16px;border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:var(--shadow-md);
+  color:var(--ink-2);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(11px,1.3vw,12.5px);letter-spacing:.14em;
+}
+
+/* 顶部三个标签：深底浅字（浅色模式下反转为浅底深字） */
+.p-tags .ptag{
+  background:var(--btn-bg);
+  border-color:var(--btn-bg);
+  color:var(--btn-ink);
+  box-shadow:var(--shadow-md);
+}
+
+/* 中间大气泡 */
+.p-card{
+  margin:0 auto;
+  width:96%;
+  aspect-ratio:1/1;
+  display:flex;flex-direction:column;gap:22px;
+  justify-content:space-evenly;
+  padding:clamp(22px,3vw,28px) clamp(16px,2.2vw,20px);
+  border-radius:28px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(30px) saturate(160%);
+  -webkit-backdrop-filter:blur(30px) saturate(160%);
+  box-shadow:var(--shadow-lg), inset 0 1px 0 var(--inset-hi);
+  opacity:0;transform:translateY(40px);filter:blur(5px);
+  transition:opacity 1.3s cubic-bezier(.22,.68,0,1),
+             transform 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1);
+}
+.profile.on .p-card{opacity:1;transform:none;filter:blur(0);transition-delay:.5s;}
+
+.p-row{display:flex;flex-direction:column;gap:16px;flex:1;padding-top:clamp(14px,2vh,26px);}
+.p-label{
+  flex:none;width:auto;
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-size:clamp(16px,2.1vw,18.5px);letter-spacing:.1em;
+  color:var(--ink-2);white-space:nowrap;
+  margin:6px 0 0 14px;
+}
+.p-row .ptags{display:flex;flex-wrap:nowrap;gap:12px;flex:1;align-items:center;}
+.p-card .ptag{
+  flex:1 1 0;
+  justify-content:center;
+  text-align:center;
+  border-radius:999px;
+  padding:9px 6px;
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(13px,1.65vw,15.5px);
+  white-space:nowrap;
+}
+
+/* 底部签名气泡 */
+.p-sign{
+  outline:none;
+  -webkit-tap-highlight-color:transparent;
+  max-width:100%;
+  padding:13px 30px;border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow-md);
+  color:var(--ink-2);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12px,1.5vw,13.5px);letter-spacing:.16em;
+  text-align:center;white-space:nowrap;
+  cursor:pointer;
+  opacity:0;transform:translateY(36px);filter:blur(5px);
+  transition:background .5s cubic-bezier(.22,.68,0,1),
+             border-color .5s cubic-bezier(.22,.68,0,1),
+             color .5s cubic-bezier(.22,.68,0,1),
+             transform .5s cubic-bezier(.22,.68,0,1),
+             opacity 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1),
+             box-shadow .5s cubic-bezier(.22,.68,0,1);
+}
+/* 第三页底部两个按钮：同尺寸、紧挨并排，整体推到底 */
+.p-btns{
+  margin-top:auto;
+  margin-bottom:clamp(90px,18vh,128px);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+/* 与第二页选项一致的点击反馈：hover 提亮右移，active 微缩，picked 高亮 */
+.p-sign:hover{
+  background:var(--glass-2);
+  border-color:var(--line-3);
+  color:var(--ink-strong);
+  transform:translateX(3px);
+}
+.p-sign:active{transform:translateX(3px) scale(.99);}
+.p-sign.picked{
+  background:var(--glass-3);
+  border-color:var(--line-3);
+  color:var(--ink-strong);
+}
+.profile.on .p-sign{opacity:1;transform:none;filter:blur(0);transition-delay:1.7s;}
+
+/* 第三页“返回上一幕”气泡，与进入下一幕同尺寸、紧挨并排 */
+.p-back{
+  outline:none;-webkit-tap-highlight-color:transparent;
+  padding:13px 30px;border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line-2);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow-md);
+  color:var(--ink-2);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12px,1.5vw,13.5px);letter-spacing:.16em;
+  text-align:center;white-space:nowrap;cursor:pointer;
+  opacity:0;transform:translateY(36px);filter:blur(5px);
+  transition:background .5s cubic-bezier(.22,.68,0,1),
+             border-color .5s cubic-bezier(.22,.68,0,1),
+             color .5s cubic-bezier(.22,.68,0,1),
+             transform .5s cubic-bezier(.22,.68,0,1),
+             opacity 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1),
+             box-shadow .5s cubic-bezier(.22,.68,0,1);
+}
+.p-back:hover{
+  background:var(--glass-2);
+  border-color:var(--line-3);color:var(--ink-strong);transform:translateX(3px);
+}
+.p-back:active{transform:translateX(3px) scale(.99);}
+.p-back.picked{
+  background:var(--glass-3);
+  border-color:var(--line-3);color:var(--ink-strong);
+}
+.profile.on .p-back{opacity:1;transform:none;filter:blur(0);transition-delay:1.9s;}
+
+/* 最底部淡色小字 */
+.p-foot{
+  align-self:center;
+  margin-bottom:clamp(56px,10vh,84px);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12px,1.5vw,14px);letter-spacing:.18em;
+  color:var(--ink-2);
+  text-align:center;
+  opacity:0;transform:translateY(24px);filter:blur(4px);
+  transition:opacity 1.3s cubic-bezier(.22,.68,0,1),
+             transform 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1);
+}
+.profile.on .p-foot{opacity:1;transform:none;filter:blur(0);transition-delay:2.1s;}
+
+/* ============ 第四页：约定页（全黑） ============ */
+.conv{
+  position:fixed;inset:0;z-index:6;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:0 28px;
+  visibility:hidden;opacity:0;
+  transition:opacity .8s ease;
+}
+.conv.on{visibility:visible;opacity:1;}
+.conv .c-title{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-weight:400;
+  font-size:clamp(24px,4.4vw,40px);
+  letter-spacing:.1em;line-height:1.8;color:var(--ink-strong);
+  opacity:0;transform:translateY(18px);filter:blur(5px);
+  transition:opacity 1.4s cubic-bezier(.22,.68,0,1),
+             transform 1.4s cubic-bezier(.22,.68,0,1),
+             filter 1.4s cubic-bezier(.22,.68,0,1);
+}
+.conv.on .c-title{opacity:1;transform:none;filter:blur(0);transition-delay:.3s;}
+.conv .c-en{
+  margin-top:20px;
+  font-family:"Noto Sans SC",system-ui,sans-serif;
+  font-size:clamp(11px,1.6vw,14px);letter-spacing:.14em;
+  color:var(--ink-3);line-height:1.9;
+  opacity:0;transform:translateY(18px);filter:blur(5px);
+  transition:opacity 1.4s cubic-bezier(.22,.68,0,1),
+             transform 1.4s cubic-bezier(.22,.68,0,1),
+             filter 1.4s cubic-bezier(.22,.68,0,1);
+}
+.conv.on .c-en{opacity:1;transform:none;filter:blur(0);transition-delay:1.1s;}
+.conv .c-tap{
+  position:absolute;bottom:clamp(60px,14vh,96px);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12px,1.7vw,15px);letter-spacing:.22em;
+  color:var(--ink-2);
+  opacity:0;transform:translateY(18px);filter:blur(5px);
+  transition:opacity 1.4s cubic-bezier(.22,.68,0,1),
+             transform 1.4s cubic-bezier(.22,.68,0,1),
+             filter 1.4s cubic-bezier(.22,.68,0,1);
+}
+.conv.on .c-tap{opacity:1;transform:none;filter:blur(0);transition-delay:1.9s;}
+
+/* ============ 第五页：须知页（全黑） ============ */
+.notice{
+  position:fixed;inset:0;z-index:8;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:clamp(44px,10vh,72px) 26px 40px;
+  visibility:hidden;opacity:0;overflow-y:auto;
+  transition:opacity .8s ease;
+}
+.notice.on{visibility:visible;opacity:1;}
+.notice .n-title{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-weight:400;
+  font-size:clamp(26px,5.4vw,34px);
+  letter-spacing:.34em;text-indent:.34em;color:var(--ink-strong);
+  opacity:0;transform:translateY(16px);filter:blur(5px);
+  transition:opacity 1.3s cubic-bezier(.22,.68,0,1),
+             transform 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1);
+}
+.notice.on .n-title{opacity:1;transform:none;filter:blur(0);transition-delay:.25s;}
+.notice .n-sub{
+  margin-top:14px;
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(11px,1.6vw,13px);letter-spacing:.16em;
+  color:var(--ink-3);
+  opacity:0;transform:translateY(14px);filter:blur(4px);
+  transition:opacity 1.3s cubic-bezier(.22,.68,0,1),
+             transform 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1);
+}
+.notice.on .n-sub{opacity:1;transform:none;filter:blur(0);transition-delay:.95s;}
+.notice .n-card{
+  margin-top:clamp(26px,5vh,38px);
+  width:100%;max-width:560px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:28px;
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow-lg);
+  padding:6px 4px;
+  opacity:0;transform:translateY(18px);filter:blur(5px);
+  transition:opacity 1.3s cubic-bezier(.22,.68,0,1),
+             transform 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1);
+}
+.notice.on .n-card{opacity:1;transform:none;filter:blur(0);transition-delay:1.1s;}
+.n-group{border-bottom:1px solid var(--line-2);}
+.n-group:last-child{border-bottom:none;}
+.n-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:18px 20px;background:transparent;border:none;cursor:pointer;
+  color:var(--ink-strong);outline:none;-webkit-tap-highlight-color:transparent;
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(13.5px,2vw,15px);letter-spacing:.08em;text-align:left;
+}
+.n-head .n-arrow{
+  flex:none;width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  color:var(--ink-3);font-size:18px;line-height:1;
+  transition:transform .35s cubic-bezier(.22,.68,0,1);
+}
+.n-group.open .n-head .n-arrow{transform:rotate(90deg);color:var(--ink-strong);}
+.n-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.68,0,1);}
+.n-group.open .n-body{grid-template-rows:1fr;}
+.n-body-inner{overflow:hidden;}
+.n-body-content{
+  padding:0 20px 18px 20px;
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12.5px,1.9vw,14px);
+  color:var(--ink-2);line-height:1.9;letter-spacing:.05em;
+}
+.n-body-content.rule{color:var(--ink-2);font-size:clamp(11px,1.6vw,13px);}
+.n-body-content.safe{color:var(--ink-2);}
+
+/* 第五页底部两个按钮：同尺寸、紧挨并排 */
+.notice .n-btns{
+  margin-top:clamp(28px,5vh,40px);
+  margin-bottom:clamp(24px,5vh,40px);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.notice .n-sign{
+  padding:13px 34px;border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow-md);
+  color:var(--ink-2);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12px,1.5vw,13.5px);letter-spacing:.16em;
+  text-align:center;white-space:nowrap;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;
+  opacity:0;transform:translateY(36px);filter:blur(5px);
+  transition:background .5s cubic-bezier(.22,.68,0,1),
+             border-color .5s cubic-bezier(.22,.68,0,1),
+             color .5s cubic-bezier(.22,.68,0,1),
+             transform .5s cubic-bezier(.22,.68,0,1),
+             opacity 1.3s cubic-bezier(.22,.68,0,1),
+             filter 1.3s cubic-bezier(.22,.68,0,1),
+             box-shadow .5s cubic-bezier(.22,.68,0,1);
+}
+.notice .n-sign:hover{
+  background:var(--glass-2);
+  border-color:var(--line-3);
+  color:var(--ink-strong);transform:translateX(3px);
+}
+.notice .n-sign:active{transform:translateX(3px) scale(.99);}
+.notice .n-sign.picked{
+  background:var(--glass-3);
+  border-color:var(--line-3);color:var(--ink-strong);
+}
+.notice.on .n-sign{opacity:1;transform:none;filter:blur(0);transition-delay:1.35s;}
+.notice .n-sign.n-back{
+  background:var(--glass);
+  border-color:var(--line-2);
+  color:var(--ink-2);
+}
+.notice.on .n-sign.n-back{transition-delay:1.5s;}
+
+/* 进入下一幕点击时的亮光闪一下 */
+.p-sign.flash, .notice .n-sign.flash, .p-back.flash{
+  animation:signflash .5s ease;
+}
+@keyframes signflash{
+  0%{background:var(--glass);}
+  45%{background:var(--glass-3);box-shadow:0 0 40px var(--flash);}
+  100%{background:var(--glass);}
+}
+
+/* ============ 第六页：聊天短信页（iOS 气泡） ============ */
+.chat{
+  position:fixed;inset:0;z-index:10;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  padding:clamp(56px,10vh,80px) 18px 96px;
+  gap:22px;
+  visibility:hidden;opacity:0;overflow:hidden;
+  transition:opacity .8s ease;
+}
+.chat.on{visibility:visible;opacity:1;}
+.c-row{display:flex;align-items:flex-end;gap:10px;max-width:82%;}
+.c-row.left{justify-content:flex-start;}
+.c-row.right{justify-content:flex-end;margin-left:auto;}
+.c-avatar{
+  flex:none;width:42px;height:42px;border-radius:50%;
+  overflow:hidden;outline:1px solid var(--line-2);
+  opacity:0;transform:translateX(-18px);filter:blur(4px);
+  transition:opacity .9s cubic-bezier(.22,.68,0,1),
+             transform .9s cubic-bezier(.22,.68,0,1),
+             filter .9s cubic-bezier(.22,.68,0,1);
+}
+.c-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.c-bubble{
+  padding:11px 16px;
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(13px,1.9vw,15px);letter-spacing:.05em;line-height:1.6;
+  color:var(--ink-strong);
+  opacity:0;filter:blur(4px);
+  transition:opacity .9s cubic-bezier(.22,.68,0,1),
+             transform .9s cubic-bezier(.22,.68,0,1),
+             filter .9s cubic-bezier(.22,.68,0,1);
+}
+.left .c-bubble{
+  background:var(--glass);
+  border:1px solid var(--line-2);
+  border-radius:20px 20px 20px 6px;
+  transform:translateX(-18px);
+}
+.right .c-bubble{
+  background:var(--glass-3);
+  border:1px solid var(--line-3);
+  border-radius:20px 20px 6px 20px;
+  transform:translateX(18px);
+}
+.chat.on .c-row .c-avatar{opacity:1;transform:none;filter:blur(0);}
+.chat.on .c-row .c-bubble{opacity:1;transform:none;filter:blur(0);}
+.chat.on .c-row:nth-child(1) .c-avatar{transition-delay:.3s;}
+.chat.on .c-row:nth-child(1) .c-bubble{transition-delay:.45s;}
+
+/* 底部输入栏：从下至上弹出，iOS 圆角胶囊，灰色占位小字 */
+/* 消息滚动区 */
+.c-msgs{
+  flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:22px;
+  padding-bottom:10px;
+}
+.c-msgs::-webkit-scrollbar{display:none;}
+
+/* 底部输入栏：从下至上弹出，iOS 圆角胶囊，内含输入框+发送胶囊 */
+.c-input{
+  position:fixed;left:18px;right:18px;bottom:clamp(22px,4vh,34px);
+  display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 18px;border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line-2);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow-md);
+  opacity:0;transform:translateY(40px);filter:blur(5px);
+  transition:opacity .9s cubic-bezier(.22,.68,0,1),
+             transform .9s cubic-bezier(.22,.68,0,1),
+             filter .9s cubic-bezier(.22,.68,0,1);
+}
+.chat.on .c-input{opacity:1;transform:none;filter:blur(0);transition-delay:1.2s;}
+.c-field{
+  flex:1;background:transparent;border:none;outline:none;
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12.5px,1.8vw,14px);letter-spacing:.05em;
+  color:var(--ink-strong);
+}
+.c-field::placeholder{color:var(--ink-4);}
+.c-send{
+  flex:none;padding:9px 18px;border-radius:999px;
+  background:var(--glass-3);
+  border:1px solid var(--line-3);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(12.5px,1.8vw,14px);letter-spacing:.05em;color:var(--ink-strong);
+  cursor:pointer;user-select:none;white-space:nowrap;
+  transition:background .25s ease,transform .25s ease;
+}
+.c-send:active{transform:scale(.95);background:var(--glass-2);}
+
+/* 满屏后：输入栏从上至下消失，“进入下一幕 / 返回上一幕”胶囊并排从下至上淡入 */
+.c-next{
+  position:fixed;left:50%;bottom:clamp(22px,4vh,34px);transform:translate(-50%,40px);
+  display:flex;gap:12px;
+  opacity:0;filter:blur(5px);
+  transition:opacity .7s cubic-bezier(.22,.68,0,1),
+             transform .7s cubic-bezier(.22,.68,0,1),
+             filter .7s cubic-bezier(.22,.68,0,1);
+}
+.c-next.shown{opacity:1;transform:translate(-50%,0);filter:blur(0);}
+.c-next-btn{
+  padding:13px 30px;border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow-md);
+  font-family:"Songti SC","STSong","SimSun","宋体",serif;
+  font-size:clamp(13px,1.9vw,15px);letter-spacing:.08em;color:var(--ink-strong);
+  cursor:pointer;user-select:none;white-space:nowrap;
+}
+.c-next-btn:active{background:var(--glass-2);}
+
+/* 输入栏消失：从上至下淡出——透明度渐隐、向上缓缓滑出、模糊散开，过渡结束才隐藏 */
+.chat.on .c-input.hide{
+  opacity:0;transform:translateY(-64px);filter:blur(8px);
+  pointer-events:none;
+  visibility:visible;
+  transition:opacity .8s cubic-bezier(.22,.68,0,1) 0s,
+             transform .8s cubic-bezier(.22,.68,0,1) 0s,
+             filter .8s cubic-bezier(.22,.68,0,1) 0s,
+             visibility 0s linear .8s;
+}
+
+/* 新消息（左/右）：从输入框方向（下方）上滑淡入，像从输入框发出来 */
+.c-row.right, .c-row.reply{
+  opacity:0;transform:translateY(26px);filter:blur(4px);
+  transition:opacity .55s cubic-bezier(.22,.68,0,1),
+             transform .55s cubic-bezier(.22,.68,0,1),
+             filter .55s cubic-bezier(.22,.68,0,1);
+}
+.c-row.right.shown, .c-row.reply.shown{opacity:1;transform:none;filter:blur(0);}
+
+/* ============ 第四页：点击玻璃碎裂覆盖层 ============ */
+.crack-layer{
+  position:fixed;inset:0;z-index:20;
+  pointer-events:none;
+}
+.crack-layer canvas{display:block;width:100%;height:100%;}
+/* 碎裂瞬间的冲击闪光 */
+.crack-flash{
+  position:fixed;inset:0;z-index:19;pointer-events:none;
+  background:#fff;opacity:0;
+}
+body.light .crack-flash{background:#000;}
+.crack-flash.on{animation:crackflash .45s ease-out;}
+@keyframes crackflash{
+  0%{opacity:0;}
+  18%{opacity:.85;}
+  100%{opacity:0;}
+}
+
+/* 进入档案页后收起入场雪花 */
+body.in-profile #snow{display:none;}
+
+/* 极淡的暗角，让雪更明确 */
+.vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, transparent 42%, rgba(0,0,0,.65) 100%);
+  transition:background .6s cubic-bezier(.22,.68,0,1);
+}
+body.light .vignette{
+  background:radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,.05) 100%);
+}
+
+@media (max-width:600px){
+  .line{font-size:clamp(20px,6vw,26px);letter-spacing:.04em;}
+  .en{font-size:9.5px;letter-spacing:.16em;}
+  .bubble{font-size:11.5px;letter-spacing:.18em;padding:10px 20px;}
+  .panel{border-radius:22px;padding:24px 18px;}
+  .q{font-size:15.5px;line-height:2;}
+  .opt{padding:12px 13px;font-size:12px;gap:11px;}
+  .opt .side{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{animation-duration:.01ms;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<div class="vignette"></div>
+
+<audio id="bgm" loop preload="auto" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cd0PbMfyBoFwUkxwxdhclCY9nId"></audio>
+<div class="ctrl-row">
+  <button class="theme-toggle" id="themeToggle" aria-label="切换深浅模式">
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>
+    </svg>
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </svg>
+  </button>
+  <button class="music-toggle" id="musicToggle" aria-label="音乐开关">
+    <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    </svg>
+    <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/>
+    </svg>
+  </button>
+
+  <!-- 长按音乐键 3 秒弹出的 iOS 圆形控制面板 -->
+  <div class="music-panel" id="musicPanel" aria-hidden="true">
+    <div class="mp-row mp-switch" id="mpSwitch">
+      <span class="mp-dot"></span>
+      <span class="mp-label">切换歌曲</span>
+      <span class="mp-track" id="mpTrack">瞬 · 郑润泽</span>
+    </div>
+    <div class="mp-tracklist" id="mpTrackList" aria-hidden="true">
+      <div class="mp-track-item" data-i="0">瞬 · 郑润泽</div>
+      <div class="mp-track-item" data-i="1">unamattina</div>
+    </div>
+    <div class="mp-row mp-vol">
+      <span class="mp-vol-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+        </svg>
+      </span>
+      <div class="mp-slider-wrap">
+        <input type="range" id="mpVolume" min="0" max="100" value="45" aria-label="音量">
+      </div>
+      <div class="mp-scale"><span id="mpVolVal">45</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="stage-tip reveal d1">— 长按音乐键切换曲目 · 调节音量 —</div>
+  <h1 class="line reveal d1">“于是我驻足 痛定思痛”</h1>
+  <div class="en reveal d2">So I stopped — and sat with the pain</div>
+  <button class="bubble reveal d3" id="enterBtn">点击进入</button>
+</main>
+
+<div id="overlay">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="选择">
+    <div class="q">即使我会为你带来伤痛<br />你也愿意进入我的内心</div>
+    <div class="sep"></div>
+    <div class="options">
+      <button class="opt" data-pick="a">
+        <span class="key">A</span>
+        <span class="label">是的</span>
+        <span class="side">YES</span>
+      </button>
+      <button class="opt" data-pick="b">
+        <span class="key">B</span>
+        <span class="label">我还没准备好</span>
+        <span class="side">NOT YET</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="wait-tip" id="waitTip">
+  <div class="tip">我会给你时间思考</div>
+</div>
+
+<main class="profile" id="profile" aria-hidden="true">
+  <div class="bg-photo"></div>
+  <div class="bg-gradient"></div>
+  <div class="p-body">
+    <header class="p-head">
+      <div class="p-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P2yCbxAKQoX6iPxBejTcmvS9nsh" alt="头像" /></div>
+      <div class="p-id">
+        <div class="p-name">周自春</div>
+        <div class="p-tags">
+          <span class="ptag">#19</span>
+          <span class="ptag">#处女座</span>
+          <span class="ptag">#ENFJ</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="p-card">
+      <div class="p-row">
+        <span class="p-label">主风格</span>
+        <div class="ptags">
+          <span class="ptag">中恋</span>
+          <span class="ptag">伪救赎</span>
+          <span class="ptag">白话</span>
+        </div>
+      </div>
+      <div class="p-row">
+        <span class="p-label">副风格</span>
+        <div class="ptags">
+          <span class="ptag">微文艺</span>
+          <span class="ptag">白骑士</span>
+          <span class="ptag">引导</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="p-btns">
+      <footer class="p-sign" id="nextBtn">
+        进入下一幕
+      </footer>
+      <div class="p-back" id="profileBack">返回上一幕</div>
+    </div>
+
+    <div class="p-foot">事常与人为 事总在人为</div>
+  </div>
+</main>
+
+<main class="conv" id="conv" aria-hidden="true">
+  <div class="c-title">请您遵守如下约定</div>
+  <div class="c-en">Please abide by the following agreements</div>
+  <div class="c-tap">— 点击屏幕 —</div>
+</main>
+
+<main class="notice" id="notice" aria-hidden="true">
+  <div class="n-title">须知</div>
+  <div class="n-sub">下单默认已读 · 理性消费</div>
+  <div class="n-card">
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">关于风格</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content">默认中恋，随机掉落低无，可指定恋感不可指定其他风格<br>非低无默认恋人关系，部分偏树洞型虐恋</div></div></div>
+    </div>
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">关于装扮</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content">在我有的情况下可以许愿建模，常驻阿努 / 正太 / 逍遥，衣柜中等</div></div></div>
+    </div>
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">退单方面</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content">5min / 30min、10min / 1h 内不满意可换人 / 退单，不接受无理由抨击</div></div></div>
+    </div>
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">存单方面</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content">存单请约定好具体时间段，存单期限为 7 天，鸽 3 次默认送单</div></div></div>
+    </div>
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">称呼告知</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content">请提前告知称呼、喜雷，无提前告知触雷概不负责<br>板卡 ＞ 团规 ＞ 须知</div></div></div>
+    </div>
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">特殊情况</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content safe">如单内有触雷情况，请说出安全词「入冬了」，我会及时调整</div></div></div>
+    </div>
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">拒接类型</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content">拒男 / 旁观 / 同行 / 未满 16，该类型人群下单默认送单</div></div></div>
+    </div>
+    <div class="n-group">
+      <button class="n-head" type="button">
+        <span class="n-head-label">其余告知</span>
+        <span class="n-arrow">›</span>
+      </button>
+      <div class="n-body"><div class="n-body-inner"><div class="n-body-content">个人水平依状态决定，无法做到十全十美<br>不接仅好奇心不看资料点我<br>拒抽象单 / 熟人（可披马甲，但别发现你是谁）<br>陌生指定带如何找到 + 原因 + 名字</div></div></div>
+    </div>
+  </div>
+  <div class="n-btns">
+    <div class="n-sign" id="noticeNext">进入下一幕</div>
+    <div class="n-sign n-back" id="noticeBack">返回上一幕</div>
+  </div>
+</main>
+
+<main class="chat" id="chat" aria-hidden="true">
+  <div class="c-msgs" id="cMsgs">
+    <div class="c-row left" id="greetRow">
+      <div class="c-avatar"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B9nMbYpEOo1TgpxamuncZ66wnme" alt="头像" /></div>
+      <div class="c-bubble" id="chatGreet">早安</div>
+    </div>
+  </div>
+  <div class="c-input" id="chatInput">
+    <input type="text" class="c-field" id="cField" placeholder="请输入文字…" autocomplete="off" />
+    <div class="c-send" id="cSend">发送</div>
+  </div>
+  <div class="c-next" id="cNextWrap">
+    <div class="c-next-btn" id="cNext">进入下一幕</div>
+    <div class="c-next-btn" id="cBack">返回上一幕</div>
+  </div>
+</main>
+
+<main class="rz" id="rz" aria-hidden="true">
+  <div class="rz-hint" id="rzHint">轻点卡片 · 停留片刻</div>
+  <canvas class="rz-dust" id="rzDust"></canvas>
+  <div class="rz-stage" id="rzStage"></div>
+  <div class="rz-whitout" id="rzWhitout"></div>
+</main>
+
+<!-- 金山文档内嵌层：打开后关闭即回到第七页，不重载当前页 -->
+<div class="doc-layer" id="docLayer" aria-hidden="true">
+  <iframe id="docFrame" title="金山文档" src="about:blank"></iframe>
+  <button class="doc-close" id="docClose" aria-label="关闭文档">×</button>
+</div>
+
+<!-- 结尾页：由此寻找到我 -->
+<div class="finale" id="finale" aria-hidden="true">
+  <div class="finale-title">由此寻找到我</div>
+  <div class="finale-copy" id="finaleCopy"><span class="copy-ico">⧉</span>复制联系方式</div>
+  <div class="finale-sub" id="finaleSub">
+    <div>团长 yan12242008</div>
+    <div>副团 Myself--0121</div>
+    <div>副团 x_x1314520kl</div>
+    <div>高管 Love7qwq_</div>
+  </div>
+</div>
+
+<div class="crack-flash" id="Flash"></div>
+<div class="crack-layer" id="crackLayer"><canvas id="crackCanvas"></canvas></div>
+
+<script>
+/* ===================== 选择层 ===================== */
+(function(){
+  const btn = document.getElementById('enterBtn');
+  const overlay = document.getElementById('overlay');
+  const opts = overlay.querySelectorAll('.opt');
+  const stage = document.querySelector('.stage');
+  const profile = document.getElementById('profile');
+  const waitTip = document.getElementById('waitTip');
+  const conv = document.getElementById('conv');
+  const nextBtn = document.getElementById('nextBtn');
+  const profileBack = document.getElementById('profileBack');
+
+  function open(){
+    overlay.classList.add('on');
+  }
+  function close(){
+    overlay.classList.remove('on');
+    setTimeout(()=>{
+      opts.forEach(o=>o.classList.remove('picked'));
+    }, 500);
+  }
+
+  function enterProfile(){
+    stage.style.display = 'none';
+    document.body.classList.add('in-profile');
+    overlay.classList.remove('on');
+    opts.forEach(o=>o.classList.remove('picked'));
+    profile.setAttribute('aria-hidden','false');
+    // 先让容器可见，再加 on，子元素的从下往上过渡才能播放
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      profile.classList.add('on');
+    }));
+  }
+
+  btn.addEventListener('click', open);
+
+  /* 进入下一幕：先第二页式高亮，闪一下，跳到第四页约定页 */
+  nextBtn.addEventListener('click', ()=>{
+    nextBtn.classList.add('picked');
+    nextBtn.classList.add('flash');
+    setTimeout(()=>{
+      profile.classList.remove('on');
+      conv.style.visibility = 'visible';
+      conv.setAttribute('aria-hidden','false');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        conv.classList.add('on');
+      }));
+    }, 520);
+  });
+
+  /* 第三页“返回上一幕”：高亮闪一下，回到第一页 */
+  if(profileBack){
+    profileBack.addEventListener('click', ()=>{
+      profileBack.classList.add('picked','flash');
+      setTimeout(()=>{
+        profileBack.classList.remove('picked','flash');
+        profile.classList.remove('on');
+        document.body.classList.remove('in-profile');
+        profile.setAttribute('aria-hidden','true');
+        stage.style.display = '';
+      }, 520);
+    });
+  }
+
+  overlay.addEventListener('click', e=>{
+    if(e.target === overlay) close();
+  });
+
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape') close();
+  });
+
+  opts.forEach(o=>{
+    o.addEventListener('click', ()=>{
+      o.classList.add('picked');
+      const toProfile = o.dataset.pick === 'a';
+      setTimeout(()=>{
+        if(toProfile){ enterProfile(); }
+        else{ showWaitTip(); }
+      }, 620);
+    });
+  });
+
+  /* B：弹出“我会给你时间思考”，随后从上往下淡出回到第一页 */
+  let tipTimer = null;
+  function showWaitTip(){
+    clearTimeout(tipTimer);
+    waitTip.classList.remove('leaving');
+    waitTip.classList.add('on');
+    tipTimer = setTimeout(()=>{
+      waitTip.classList.add('leaving');
+      setTimeout(()=>{
+        waitTip.classList.remove('on');
+        waitTip.classList.remove('leaving');
+        close();
+      }, 720);
+    }, 1800);
+  }
+})();
+</script>
+
+<script>
+/* ===================== 第四页：点击玻璃碎裂（放射楔形真实玻璃碎片，整页含文字） ===================== */
+(function(){
+  const conv = document.getElementById('conv');
+  const canvas = document.getElementById('crackCanvas');
+  const flash = document.getElementById('Flash');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let running = false, raf = null;
+  let shards = [], veins = [], web = [];
+  let spokes = [], rings = [];
+  let startT = 0, pageImg = null;
+  let hitX = 0, hitY = 0;
+  const GRAV = 0.15;
+  const SHARD_DELAY = 0.6; // 裂纹先蔓延停留，碎片再一起坠落
+
+  // 读取当前主题色（深色/浅色），供 canvas 绘制
+  function themeColors(){
+    const light = document.body.classList.contains('light');
+    return light ? {
+      bg:'#f6f5f2', ink:'#111', ink2:'rgba(17,17,17,.42)', ink3:'rgba(17,17,17,.62)',
+      vein:'rgba(60,60,60,.35)', veinStrong:'rgba(40,40,40,.7)', web:'rgba(60,60,60,.5)',
+      edge:'rgba(80,80,80,.28)', edgeHi:'rgba(255,255,255,.95)', hole:'#222', holeEdge:'rgba(60,60,60,.5)',
+      tint:'rgba(255,255,255,.10)', fill:'rgba(255,255,255,.06)'
+    } : {
+      bg:'#000', ink:'#fff', ink2:'rgba(255,255,255,.42)', ink3:'rgba(255,255,255,.62)',
+      vein:'rgba(255,255,255,.35)', veinStrong:'rgba(255,255,255,.7)', web:'rgba(255,255,255,.5)',
+      edge:'rgba(255,255,255,.28)', edgeHi:'rgba(255,255,255,.95)', hole:'#000', holeEdge:'rgba(255,255,255,.5)',
+      tint:'rgba(255,255,255,.08)', fill:'rgba(255,255,255,.05)'
+    };
+  }
+
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // 把整页（底色 + 三段文字）绘成一张底图，碎片从这上面裁
+  function renderPage(){
+    const tc = themeColors();
+    const off = document.createElement('canvas');
+    off.width = W * dpr; off.height = H * dpr;
+    const c = off.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = tc.bg;
+    c.fillRect(0, 0, W, H);
+
+    const title = conv.querySelector('.c-title');
+    const en = conv.querySelector('.c-en');
+    const tap = conv.querySelector('.c-tap');
+    const rT = title.getBoundingClientRect();
+    const rE = en.getBoundingClientRect();
+    const rP = tap.getBoundingClientRect();
+
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = tc.ink;
+    c.font = getComputedStyle(title).font;
+    c.fillText(title.textContent, W / 2, rT.top + rT.height / 2);
+    c.fillStyle = tc.ink2;
+    c.font = getComputedStyle(en).font;
+    c.fillText(en.textContent, W / 2, rE.top + rE.height / 2);
+    c.fillStyle = tc.ink3;
+    c.font = getComputedStyle(tap).font;
+    c.fillText(tap.textContent, W / 2, rP.top + rP.height / 2);
+
+    pageImg = off;
+  }
+
+  // 构造放射裂纹：主射线带折线分岔 + 不等距环，碎片按射线/环围成参差多边形
+  let radJit = [];
+  function buildFracture(x, y){
+    spokes = []; rings = []; veins = []; web = []; radJit = [];
+    const N = 13;
+    for(let i = 0; i < N; i++){
+      spokes.push((Math.PI * 2 * i) / N + (Math.random() - .5) * .22);
+    }
+    const maxR = Math.hypot(W, H) * 0.85;
+    let rr = 16;
+    const R = 4;
+    for(let r = 0; r < R; r++){
+      rings.push(rr);
+      rr += (maxR - 16) / R * (0.75 + Math.random() * 0.55);
+    }
+    for(let i = 0; i < N; i++){
+      radJit[i] = [];
+      for(let r = 0; r <= R; r++){
+        radJit[i][r] = (Math.random() - .5) * rings[Math.min(r, R - 1)] * 0.34;
+      }
+    }
+    // 主放射裂纹（折线，细枝分岔，长短不一）
+    for(let i = 0; i < N; i++){
+      const a0 = spokes[i];
+      const segs = [];
+      let cx = x, cy = y;
+      const len = maxR * (0.6 + Math.random() * 0.4);
+      const steps = 8;
+      for(let s = 0; s < steps; s++){
+        const t = (s + 1) / steps;
+        const a = a0 + (Math.random() - .5) * .16;
+        const nx = x + Math.cos(a) * len * t;
+        const ny = y + Math.sin(a) * len * t;
+        segs.push([cx, cy, nx, ny]);
+        if(s > 0 && Math.random() < .4){
+          const fa = a + (Math.random() - .5) * 1.1;
+          const fl = len * 0.1 * (1 - t);
+          veins.push([cx, cy, cx + Math.cos(fa) * fl, cy + Math.sin(fa) * fl]);
+        }
+        cx = nx; cy = ny;
+      }
+      veins.push(segs);
+    }
+    // 中心蛛网环（密集小碎纹，圈距参差）
+    for(let r = 0; r < 3; r++){
+      const base = 9 + r * 12 + Math.random() * 8;
+      const pts = [];
+      const n = 11;
+      for(let k = 0; k <= n; k++){
+        const a = (Math.PI * 2 * k) / n;
+        const rad = base * (0.78 + Math.random() * .44);
+        pts.push([x + Math.cos(a) * rad, y + Math.sin(a) * rad]);
+      }
+      web.push(pts);
+    }
+  }
+
+  // 射线 i 在第 r 圈上的边界点（带格内独立扰动，形成折边）
+  function ringPoint(x, y, i, r){
+    const a = spokes[i];
+    const rad = rings[Math.min(r, rings.length - 1)] + (radJit[i] ? radJit[i][r] : 0);
+    return [
+      x + Math.cos(a) * rad + (Math.random() - .5) * 10,
+      y + Math.sin(a) * rad + (Math.random() - .5) * 10
+    ];
+  }
+
+  function pushShard(x, y, pts, dist, ring){
+    const sx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+    const sy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    const ang = Math.atan2(sy - y, sx - x);
+    const near = Math.max(0, 1 - dist / (Math.hypot(W, H) * 0.5));
+    const push = (0.06 + near * 0.16) * (0.5 + Math.random());
+    // 中心圈更容易松碎，外层大块先整体剥落
+    const loose = ring < 1 ? Math.random() < 0.6 : Math.random() < 0.4;
+    shards.push({
+      pts, ox: sx, oy: sy, x: sx, y: sy,
+      vx: Math.cos(ang) * push + (Math.random() - .5) * .12,
+      vy: Math.sin(ang) * push * 0.4 + Math.random() * .14,
+      rot: 0, vr: (Math.random() - .5) * .045,
+      loose, ring,
+      tint: 0.04 + Math.random() * 0.08
+    });
+  }
+
+  function buildShards(x, y){
+    shards = [];
+    const N = spokes.length, R = rings.length;
+    const centerPts = [];
+    for(let i = 0; i < N; i++) centerPts.push(ringPoint(x, y, i, 0));
+    pushShard(x, y, centerPts, 0);
+    for(let r = 0; r < R; r++){
+      for(let i = 0; i < N; i++){
+        const i2 = (i + 1) % N;
+        const p1 = ringPoint(x, y, i, r);
+        const p2 = ringPoint(x, y, i2, r);
+        const p3 = ringPoint(x, y, i2, r + 1);
+        const p4 = ringPoint(x, y, i, r + 1);
+        const sx = (p1[0]+p2[0]+p3[0]+p4[0])/4;
+        const sy = (p1[1]+p2[1]+p3[1]+p4[1])/4;
+        pushShard(x, y, [p1, p2, p3, p4], Math.hypot(sx - x, sy - y), r);
+      }
+    }
+  }
+
+  function drawVeins(elapsed){
+    const tc = themeColors();
+    const grow = Math.min(1, elapsed / 0.35);
+    ctx.lineCap = 'round';
+    for(const segs of veins){
+      if(segs.length === 4){
+        ctx.beginPath();
+        ctx.moveTo(segs[0], segs[1]);
+        ctx.lineTo(segs[2], segs[3]);
+        ctx.strokeStyle = tc.vein;
+        ctx.lineWidth = .6;
+        ctx.stroke();
+      } else {
+        const total = segs.length;
+        const shown = Math.floor(total * grow);
+        ctx.beginPath();
+        for(let s = 0; s <= shown && s < total; s++){
+          const seg = segs[s];
+          if(s === 0) ctx.moveTo(seg[0], seg[1]);
+          ctx.lineTo(seg[2], seg[3]);
+        }
+        ctx.strokeStyle = tc.veinStrong;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawWeb(elapsed){
+    const tc = themeColors();
+    const appear = Math.min(1, elapsed / 0.18);
+    ctx.strokeStyle = tc.web;
+    ctx.lineWidth = .8;
+    ctx.globalAlpha = appear;
+    for(const pts of web){
+      ctx.beginPath();
+      pts.forEach((p, k) => {
+        if(k === 0) ctx.moveTo(p[0], p[1]);
+        else ctx.lineTo(p[0], p[1]);
+      });
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function traceShardAbs(sh){
+    ctx.beginPath();
+    sh.pts.forEach((p, k) => {
+      if(k === 0) ctx.moveTo(p[0], p[1]);
+      else ctx.lineTo(p[0], p[1]);
+    });
+    ctx.closePath();
+  }
+
+  function drawShards(elapsed){
+    const tc = themeColors();
+    const settled = elapsed < SHARD_DELAY;
+    const local = settled ? 0 : elapsed - SHARD_DELAY;
+    if(settled){
+      ctx.drawImage(pageImg, 0, 0, W * dpr, H * dpr, 0, 0, W, H);
+    }
+    for(const sh of shards){
+      if(settled){
+        sh.x = sh.ox; sh.y = sh.oy; sh.rot = 0;
+      } else {
+        sh.vy += GRAV;
+        sh.x += sh.vx;
+        sh.y += sh.vy;
+        sh.rot += sh.vr;
+      }
+      const off = sh.y > H + 160 || sh.x < -160 || sh.x > W + 160;
+      const life = sh.ring >= 2 ? 1.6 : (sh.loose ? 2.2 : 3.2);
+      const fade = off ? 0 : Math.max(0, 1 - local / life);
+      // 外层大块更薄、叠层更透
+      const alpha = Math.min(1, fade * (sh.ring >= 2 ? 0.55 : 0.85));
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      ctx.save();
+      ctx.translate(sh.x, sh.y);
+      ctx.rotate(sh.rot);
+      ctx.translate(-sh.ox, -sh.oy);
+      traceShardAbs(sh);
+      ctx.clip();
+      ctx.drawImage(pageImg, 0, 0, W * dpr, H * dpr, 0, 0, W, H);
+      ctx.fillStyle = tc.fill;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(sh.x, sh.y);
+      ctx.rotate(sh.rot);
+      ctx.translate(-sh.ox, -sh.oy);
+      traceShardAbs(sh);
+      ctx.strokeStyle = tc.edge;
+      ctx.lineWidth = .7;
+      ctx.stroke();
+      let top = 0;
+      sh.pts.forEach((p, k) => { if(p[1] < sh.pts[top][1]) top = k; });
+      const pA = sh.pts[top], pB = sh.pts[(top + 1) % sh.pts.length];
+      ctx.beginPath();
+      ctx.moveTo(pA[0], pA[1]);
+      ctx.lineTo(pB[0], pB[1]);
+      ctx.strokeStyle = tc.edgeHi;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // 中心撞击孔：小坑 + 外圈细碎边
+  function drawImpactHole(){
+    const tc = themeColors();
+    ctx.beginPath();
+    ctx.arc(hitX, hitY, 7, 0, Math.PI * 2);
+    ctx.fillStyle = tc.hole;
+    ctx.fill();
+    ctx.strokeStyle = tc.holeEdge;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function loop(now){
+    const tc = themeColors();
+    const elapsed = (now - startT) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    if(elapsed < SHARD_DELAY){
+      // 停留阶段：完好底图 + 裂纹蔓延 + 撞击孔
+      drawShards(elapsed);
+      drawWeb(elapsed);
+      drawVeins(elapsed);
+      drawImpactHole();
+    } else {
+      // 坠落阶段：裂纹不保留，背景落回底色，碎片一起落下
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+      drawShards(elapsed);
+    }
+    if(elapsed < 3.4){
+      raf = requestAnimationFrame(loop);
+    } else {
+      running = false;
+      ctx.clearRect(0, 0, W, H);
+      conv.style.visibility = 'hidden';
+      // 碎裂播完，进入第五页须知
+      const notice = document.getElementById('notice');
+      if(notice){
+        notice.setAttribute('aria-hidden','false');
+        requestAnimationFrame(()=>requestAnimationFrame(()=>notice.classList.add('on')));
+      }
+    }
+  }
+
+  function smash(x, y){
+    if(running) return;
+    running = true;
+    hitX = x; hitY = y;
+    renderPage();
+    startT = performance.now();
+    buildFracture(x, y);
+    buildShards(x, y);
+    conv.style.visibility = 'hidden';
+    flash.classList.remove('on');
+    void flash.offsetWidth;
+    flash.classList.add('on');
+    setTimeout(() => flash.classList.remove('on'), 480);
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(loop);
+  }
+
+  conv.addEventListener('click', e => {
+    const rect = conv.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    smash(x, y);
+  });
+})();
+</script>
+
+<script>
+/* ===================== 第五页：须知分类手风琴 ===================== */
+(function(){
+  const card = document.getElementById('notice');
+  if(!card) return;
+  card.addEventListener('click', e => {
+    const head = e.target.closest('.n-head');
+    if(!head) return;
+    const group = head.parentElement;
+    const open = group.classList.contains('open');
+    card.querySelectorAll('.n-group.open').forEach(g => { if(g !== group) g.classList.remove('open'); });
+    group.classList.toggle('open', !open);
+  });
+
+  /* 第五页底部“进入下一幕”气泡：高亮 + 闪光反馈 */
+  /* 按时段生成问候：早 5–11、午 12–17、晚 18–4 */
+  function greeting(){
+    const h = new Date().getHours();
+    if(h >= 5 && h < 12) return '早安';
+    if(h >= 12 && h < 18) return '午安';
+    return '晚安';
+  }
+  const greetEl = document.getElementById('chatGreet');
+  if(greetEl) greetEl.textContent = greeting();
+
+  /* 第五页“进入下一幕”：高亮 + 闪光反馈，进入第六页聊天 */
+  const nSign = document.getElementById('noticeNext');
+  const chat = document.getElementById('chat');
+  if(nSign){
+    nSign.addEventListener('click', ()=>{
+      nSign.classList.add('picked','flash');
+      setTimeout(()=>{
+        nSign.classList.remove('picked','flash');
+        card.classList.remove('on');
+        card.setAttribute('aria-hidden','true');
+        if(chat){
+          resetChat();
+          chat.setAttribute('aria-hidden','false');
+          requestAnimationFrame(()=>requestAnimationFrame(()=>chat.classList.add('on')));
+        }
+      }, 520);
+    });
+  }
+
+  /* 第五页“返回上一幕”：高亮闪一下，回到第三页档案 */
+  const nBack = document.getElementById('noticeBack');
+  const profile = document.getElementById('profile');
+  if(nBack){
+    nBack.addEventListener('click', ()=>{
+      nBack.classList.add('picked','flash');
+      setTimeout(()=>{
+        nBack.classList.remove('picked','flash');
+        card.classList.remove('on');
+        card.setAttribute('aria-hidden','true');
+        if(profile){
+          profile.setAttribute('aria-hidden','false');
+          requestAnimationFrame(()=>requestAnimationFrame(()=>profile.classList.add('on')));
+        }
+      }, 520);
+    });
+  }
+
+  /* 第六页：真实输入发送，右侧气泡从输入框方向上滑淡入，左侧按内容回复 */
+  const msgs = document.getElementById('cMsgs');
+  const field = document.getElementById('cField');
+  const sendBtn = document.getElementById('cSend');
+  const inputBar = document.getElementById('chatInput');
+  const nextWrap = document.getElementById('cNextWrap');
+  const nextBtn = document.getElementById('cNext');
+  const backBtn = document.getElementById('cBack');
+  const AVATAR = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B9nMbYpEOo1TgpxamuncZ66wnme';
+  let nextShown = false;
+  let roundCount = 0; /* 问候之后用户发送的来回数，满 4 轮才允许出胶囊 */
+
+  /* 每次重新进入第六页：清空全部聊天，恢复成全新对话状态 */
+  function resetChat(){
+    if(!msgs) return;
+    // 删掉问候行以外的所有消息行
+    const rows = msgs.querySelectorAll('.c-row');
+    rows.forEach(r => { if(r.id !== 'greetRow') r.remove(); });
+    // 重新生成问候（按时段）
+    const g = document.getElementById('chatGreet');
+    if(g) g.textContent = greeting();
+    roundCount = 0;
+    nextShown = false;
+    if(field) field.value = '';
+    if(nextWrap) nextWrap.classList.remove('shown');
+    if(inputBar) inputBar.classList.remove('hide');
+    msgs.scrollTop = 0;
+  }
+
+  /* 规则式回复：问候直接答；其余按伪救赎/白话/微文艺虐恋，一句不超过两排的短句 */
+  function replyTo(text){
+    const t = text.replace(/\s+/g,'');
+    const has = (...ks) => ks.some(k => t.includes(k));
+    /* 问候 / 打招呼 */
+    if(has('早安','早上好','早','午安','下午好','晚安','晚上好','你好','在吗','在不在','哈喽','嗨','hi','hello','哈喽')){
+      const h = new Date().getHours();
+      if(h >= 5 && h < 12) return '嗯，早安。我在的。';
+      if(h >= 12 && h < 18) return '嗯，午安。我在的。';
+      return '嗯，晚安。我在的。';
+    }
+    /* 痛苦：问是求安慰还是进一步痛苦 */
+    if(has('痛苦')){
+      return '那你找我，是想得到安慰，还是进一步痛苦？';
+    }
+    /* 对什么的理解：不片面下定论 */
+    if(has('理解')){
+      return '我无法以片面的文字下定论。';
+    }
+    /* 档位 / 价格 / 怎么收费 */
+    if(has('档位','价格','多少钱','收费','费用','怎么算','价位','套餐','自带价','档')){
+      return '自带价 22/30min，40/1h，团价优先。';
+    }
+    /* 在不在 / 方便吗 */
+    if(has('方便','有空','现在能','可以吗','能陪')){
+      return '我在。你想说什么，都可以慢慢讲。';
+    }
+    /* 难过 / 不开心 / 委屈 */
+    if(has('难过','不开心','委屈','难受','想哭','崩溃','累','烦','焦虑','失眠','睡不着')){
+      return '我听见了。那些压着你的，说出来就轻一点。';
+    }
+    /* 想你 / 喜欢 / 在意 */
+    if(has('想你','喜欢你','在意你','舍不得','离不开')){
+      return '我知道。被人放在心上，是件很轻、也很重的事。';
+    }
+    /* 再见 / 拜拜 */
+    if(has('拜拜','再见','先走了','下次聊','先睡了')){
+      return '好。记得照顾好自己，我一直都在。';
+    }
+    /* 默认：微文艺虐恋短句 */
+    const pool = [
+      '我在听，你慢慢说，不用急。',
+      '有些话不必说全，我也懂。',
+      '你愿意讲，我就愿意接住。',
+      '别急着好起来，先把情绪放下来。',
+      '这世上总有人，愿意为你停一停。',
+      '你不用一直坚强，在我这里可以软一点。',
+      '我陪着你，哪怕只是这样安静地待着。'
+    ];
+    return pool[Math.floor(Math.random()*pool.length)];
+  }
+
+  function appendRow(side, cls, text, triggerCheck){
+    const row = document.createElement('div');
+    row.className = 'c-row ' + side + (cls ? ' ' + cls : '');
+    if(side === 'left'){
+      const av = document.createElement('div');
+      av.className = 'c-avatar';
+      av.innerHTML = '<img src="' + AVATAR + '" alt="头像" />';
+      row.appendChild(av);
+    }
+    const bubble = document.createElement('div');
+    bubble.className = 'c-bubble';
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    msgs.appendChild(row);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>row.classList.add('shown')));
+    msgs.scrollTop = msgs.scrollHeight;
+    // 只有对方回复落屏后才检查是否该出胶囊，用户自己发的消息不触发
+    if(triggerCheck) checkFull();
+    return row;
+  }
+
+  /* 消息填满整屏且已聊够四个来回：输入栏从上至下消失，并排胶囊从下至上淡入 */
+  function checkFull(){
+    if(nextShown || !msgs) return;
+    requestAnimationFrame(()=>{
+      if(roundCount >= 4 && msgs.scrollHeight > msgs.clientHeight + 8){
+        nextShown = true;
+        // 先让输入栏从上至下淡出直至完全消失，再淡入胶囊
+        if(inputBar) inputBar.classList.add('hide');
+        if(nextWrap){
+          setTimeout(()=>{ nextWrap.classList.add('shown'); }, 950);
+        }
+      }
+    });
+  }
+
+  /* 返回上一幕：回到第五页须知 */
+  if(backBtn){
+    backBtn.addEventListener('click', ()=>{
+      backBtn.style.background = 'var(--glass-2)';
+      setTimeout(()=>{
+        backBtn.style.background = '';
+        if(nextWrap) nextWrap.classList.remove('shown');
+        if(inputBar) inputBar.classList.remove('hide');
+        nextShown = false;
+        roundCount = 0;
+        if(chat){
+          chat.classList.remove('on');
+          chat.setAttribute('aria-hidden','true');
+        }
+        resetChat();
+        if(card){
+          card.setAttribute('aria-hidden','false');
+          requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('on')));
+        }
+      }, 300);
+    });
+  }
+
+  function sendMsg(){
+    if(!msgs || !field) return;
+    const text = field.value.trim();
+    if(!text) return;
+    roundCount++;
+    appendRow('right', '', text, false);
+    field.value = '';
+    /* 延迟一条左侧回复，像对方在看、在想 */
+    const answer = replyTo(text);
+    setTimeout(()=>{
+      appendRow('left', 'reply', answer, true);
+    }, 900 + Math.random()*600);
+  }
+  if(sendBtn) sendBtn.addEventListener('click', sendMsg);
+  if(field){
+    field.addEventListener('keydown', e=>{
+      if(e.key === 'Enter'){ e.preventDefault(); sendMsg(); }
+    });
+  }
+})();
+</script>
+
+<script>
+/* ===================== 小卡飘落展示 ===================== */
+(function(){
+  const scene = document.getElementById('rz');
+  const stage = document.getElementById('rzStage');
+  const dust = document.getElementById('rzDust');
+  const whitout = document.getElementById('rzWhitout');
+  const docLayer = document.getElementById('docLayer');
+  const docFrame = document.getElementById('docFrame');
+  const docClose = document.getElementById('docClose');
+  const rzHint = document.getElementById('rzHint');
+  const DOC_URL = 'https://www.kdocs.cn/l/chkfBPV0vHli';
+  // 板评卡跳转文档链接
+  const BOARD_DOC_URL = 'https://www.kdocs.cn/l/cqDb9bVFMaxh';
+  function openDoc(){
+    const url = (heroRef && heroRef.variant === '板评') ? BOARD_DOC_URL : DOC_URL;
+    if(docFrame) docFrame.src = url;
+    if(docLayer){ docLayer.classList.add('on'); docLayer.setAttribute('aria-hidden','false'); }
+    document.body.classList.add('doc-open');
+  }
+  function closeDoc(){
+    if(docLayer){ docLayer.classList.remove('on'); docLayer.setAttribute('aria-hidden','true'); }
+    if(docFrame) docFrame.src = 'about:blank';
+    document.body.classList.remove('doc-open');
+    // 撤掉贴镜白屏层，把主卡从贴镜放大复位回屏幕前正常漂浮
+    if(whitout) whitout.classList.remove('on');
+    // 退出文档后底部提示：话术卡→“下滑切换”；板评卡→“下滑到下一幕”
+    if(rzHint) rzHint.textContent = (heroRef && heroRef.variant === '板评') ? '下滑到下一幕' : '下滑切换';
+    if(heroRef){
+      const c = heroRef;
+      c.zoom = false; c.zoomed = false; c.opened = false;
+      c.el.classList.remove('rz-zoom-hide');
+      // 目标：回到屏幕前正常悬浮的大小与位置
+      c.retiring = true;
+      c.retScale = .55;
+      c.retX = W/2 - c.w/2;
+      c.retY = H*0.46 - c.h/2;
+    }
+  }
+  if(docClose) docClose.addEventListener('click', closeDoc);
+  if(!scene || !stage) return;
+  const BASE_W = 190;
+  let W = window.innerWidth, H = window.innerHeight;
+  let cards = [];
+  let heroRef = null;
+  let finaleMode = false;
+  let raf = null, startT = 0, running = false;
+
+  function size(){ W = window.innerWidth; H = window.innerHeight; }
+  size();
+  window.addEventListener('resize', size);
+
+  /* 空气中漂浮的细尘 + 柔焦光斑，参考牌阵氛围 */
+  const dctx = dust ? dust.getContext('2d') : null;
+  let motes = [];
+  function initDust(){
+    if(!dctx) return;
+    dust.width = W * devicePixelRatio; dust.height = H * devicePixelRatio;
+    dctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    motes = [];
+    const n = Math.round(W * H / 16000);
+    for(let i = 0; i < n; i++){
+      const bokeh = Math.random() < 0.18;
+      motes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: bokeh ? 2.4 + Math.random() * 3.4 : 0.6 + Math.random() * 1.5,
+        vx: (Math.random() - .5) * 6, vy: -4 - Math.random() * 10,
+        phase: Math.random() * Math.PI * 2, bokeh,
+        a: bokeh ? .12 + Math.random() * .18 : .25 + Math.random() * .4
+      });
+    }
+  }
+  function drawDust(t){
+    if(!dctx) return;
+    const light = document.body.classList.contains('light');
+    dctx.clearRect(0, 0, W, H);
+    const col = light ? '30,30,30' : '255,255,255';
+    motes.forEach(m => {
+      m.x += m.vx * 0.016; m.y += m.vy * 0.016;
+      const flick = 0.7 + 0.3 * Math.sin(t * 1.4 + m.phase);
+      if(m.y < -8){ m.y = H + 8; m.x = Math.random() * W; }
+      if(m.x < -8) m.x = W + 8; if(m.x > W + 8) m.x = -8;
+      if(m.bokeh){
+        const g = dctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3);
+        g.addColorStop(0, 'rgba(' + col + ',' + (m.a * flick) + ')');
+        g.addColorStop(1, 'rgba(' + col + ',0)');
+        dctx.fillStyle = g;
+        dctx.beginPath(); dctx.arc(m.x, m.y, m.r * 3, 0, Math.PI * 2); dctx.fill();
+      } else {
+        dctx.fillStyle = 'rgba(' + col + ',' + (m.a * flick) + ')';
+        dctx.beginPath(); dctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); dctx.fill();
+      }
+    });
+  }
+
+  /* 飘落卡：双面 3D，正面白色话术 / 背面冷凝素材，持续翻转，近大远小，不透明 */
+  function makeBack(variant){
+    variant = variant || '话术';
+    const mid = variant;
+    const bot = variant === '板评' ? 'COMMENTARY' : 'SCRIPT';
+    const el = document.createElement('div');
+    el.className = 'rz-card';
+    const tumble = document.createElement('div');
+    tumble.className = 'rz-tumble';
+    const faceHTML =
+      '<div class="rz-top">OVERCAST DAYS</div>' +
+      '<div class="rz-mid">' + mid + '</div>' +
+      '<div class="rz-bot">' + bot + '</div>';
+    const fa = document.createElement('div'); fa.className = 'rz-face face-front'; fa.innerHTML = faceHTML;
+    const fb = document.createElement('div'); fb.className = 'rz-face face-back';
+    tumble.appendChild(fa); tumble.appendChild(fb); el.appendChild(tumble);
+    stage.appendChild(el);
+    const depth = Math.pow(Math.random(), 1.6);           // 偏远景
+    const scale = 0.10 + depth * 0.40;                    // 整体推远，远更小近稍大
+    const w = BASE_W * scale;
+    const h = w * 4 / 3;
+    const c = {
+      el, tumble, hero:false, depth, w, h,
+      x: 0, y: -h - Math.random() * H * 0.5,             // 完全在屏幕上方外，再平滑飘入
+      baseX: Math.random() * Math.max(1, W - w),
+      sway: 18 + Math.random() * 30, swayF: .3 + Math.random() * .4,
+      drift: 8 + Math.random() * 18,
+      phase: Math.random() * Math.PI * 2,
+      rotX:0, rotY:0, rotZ:0,
+      tiltX:(Math.random()-.5)*20, tiltZ:(Math.random()-.5)*24,
+      driftY: Math.random()*360,
+      fx:.25+Math.random()*.35, fy:.18+Math.random()*.3, fz:.3+Math.random()*.4,
+      ax:12+Math.random()*18, ay:18+Math.random()*26, az:10+Math.random()*16,
+      speed:(0.6+depth*1.1)*(0.8+Math.random()*.5),      // 轻质缓落
+      scale, blur:(1-depth)*1.8, op:0,
+      lock:false, locked:false, tx:0, ty:0,
+      done:false, gone:false
+    };
+    c.x = c.baseX;
+    el.style.left = '0'; el.style.top = '0';
+    el.style.opacity = '0';
+    el.style.zIndex = String(Math.round(depth * 10));
+    return c;
+  }
+
+  /* 卡面：纯空白 + 中间大字 + 上下英文，贴近镜头展示；variant 决定中间词与下英文 */
+  function makeHero(variant){
+    variant = variant || '话术';
+    const mid = variant;
+    const bot = variant === '板评' ? 'COMMENTARY' : 'SCRIPT';
+    const el = document.createElement('div');
+    el.className = 'rz-card rz-front rz-hero';
+    el.innerHTML =
+      '<div class="rz-top">OVERCAST DAYS</div>' +
+      '<div class="rz-mid">' + mid + '</div>' +
+      '<div class="rz-bot">' + bot + '</div>';
+    stage.appendChild(el);
+    const w = Math.min(W * 0.72, 300);
+    const h = w * 4 / 3;
+    const c = {
+      el, hero:true, variant, depth:1, w, h,
+      x: 0, y: -h - Math.random() * H * 0.4,
+      baseX: Math.random() * Math.max(1, W - w),
+      sway: 16, swayF: .45, phase: Math.random() * Math.PI * 2,
+      rot: (Math.random() - .5) * 20,
+      speed: 2.2, scale: .55, blur: 0,
+      lock:false, locked:false, tx:0, ty:0,
+      zoom:false, zoomed:false, opened:false,
+      leaving:false, leaveDone:false,
+      bornAt: performance.now()
+    };
+    c.x = c.baseX;
+    el.style.left = '0'; el.style.top = '0';
+    el.style.zIndex = '20';
+    return c;
+  }
+
+  function apply(c, t){
+    if(c.hero){
+      c.el.style.transform =
+        'translate3d(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) rotate(' + c.rot.toFixed(2) + 'deg) scale(' + c.scale.toFixed(3) + ')';
+    } else {
+      c.el.style.transform =
+        'translate3d(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) scale(' + c.scale.toFixed(3) + ')';
+      c.tumble.style.transform =
+        'rotateX(' + c.rotX.toFixed(2) + 'deg) rotateY(' + c.rotY.toFixed(2) + 'deg) rotateZ(' + c.rotZ.toFixed(2) + 'deg)';
+      // 入场：从屏外完全隐没，随下落缓缓淡入；近底部再淡淡淡出，避免硬切
+      const inOp = Math.min(1, Math.max(0, (c.y + c.h) / 90));
+      const outOp = Math.min(1, Math.max(0, (H + 40 - c.y) / 50));
+      c.op = Math.min(inOp, outOp);
+      c.el.style.opacity = c.op.toFixed(2);
+    }
+    c.el.style.filter = 'blur(' + c.blur.toFixed(2) + 'px)';
+  }
+
+  function stepFall(c, t, dt){
+    c.y += c.speed * (c.done ? (finaleMode ? 6 : 3.5) : 1);
+    // 轻质左右飘摆 + 缓慢横移
+    c.x = c.baseX
+      + Math.sin(t * c.swayF + c.phase) * c.sway
+      + Math.sin(t * 0.18 + c.phase * 1.3) * c.drift;
+    // 多轴（含对角）轻柔摆动，非匀速硬转
+    c.rotX = c.tiltX + Math.sin(t * c.fx + c.phase) * c.ax;
+    c.rotY = c.driftY + Math.sin(t * c.fy + c.phase * 1.7) * c.ay;
+    c.rotZ = c.tiltZ + Math.sin(t * c.fz + c.phase * 2.3) * c.az;
+    if(c.y > H + 40){
+      if(c.done){ c.gone = true; }
+      else {
+        c.y = -c.h - Math.random() * 160;
+        c.baseX = Math.random() * Math.max(1, W - c.w);
+        c.phase = Math.random() * Math.PI * 2;
+      }
+    }
+  }
+
+  function stepHero(c, t, dt){
+    // 离场：下滑切换时缓慢下落出屏（约2秒），飘摆保留，落出后移除
+    if(c.leaving){
+      c.y += 260 * dt;
+      c.x = c.baseX + Math.sin(t * c.swayF + c.phase) * c.sway;
+      c.rot = Math.sin(t * c.swayF * 1.3 + c.phase) * 5;
+      if(c.y > H + c.h){ c.leaveDone = true; }
+      return;
+    }
+    // 退出文档后：从贴镜放大缓动回落回屏幕前正常漂浮
+    if(c.retiring){
+      const k = 0.06;
+      c.scale += (c.retScale - c.scale) * k;
+      c.x += (c.retX - c.x) * k;
+      c.y += (c.retY - c.y) * k;
+      c.rot += (0 - c.rot) * k;
+      if(Math.abs(c.scale - c.retScale) < 0.01){
+        c.retiring = false;
+        c.lock = true; c.locked = true;
+        c.tx = c.retX; c.ty = c.retY;
+      }
+      return;
+    }
+    if(!c.lock){
+      c.y += c.speed;
+      c.x = c.baseX + Math.sin(t * c.swayF + c.phase) * c.sway;
+      c.rot = Math.sin(t * c.swayF * 1.3 + c.phase) * 5;
+      const age = (performance.now() - c.bornAt) / 1000;
+      if(age > 1.7){
+        c.lock = true;
+        c.tx = W / 2 - c.w / 2;
+        c.ty = H * 0.46 - c.h / 2;
+      }
+    } else if(!c.locked){
+      const k = 0.055;
+      c.x += (c.tx - c.x) * k;
+      c.y += (c.ty - c.y) * k;
+      c.rot += (0 - c.rot) * k;
+      c.scale += (1 - c.scale) * k;
+      if(Math.abs(c.tx - c.x) < 5 && Math.abs(c.ty - c.y) < 5){ c.locked = true; }
+    } else {
+      // 锁定后极慢速悬浮，长时间停留
+      c.x = c.tx + Math.sin(t * 0.5) * 4;
+      c.y = c.ty + Math.sin(t * 0.6) * 6;
+      c.rot = Math.sin(t * 0.45) * 1.2;
+    }
+    // 贴镜放大：从卡面空白处逼近，过程中隐藏文字，2秒内铺满再变白
+    if(c.zoom && !c.zoomed){
+      const k = 0.055;
+      c.scale += (16 - c.scale) * k;
+      c.x += (W/2 - c.w/2 - c.x) * k;
+      c.y += (H/2 - c.h/2 - c.y) * k;
+      c.rot += (0 - c.rot) * k;
+      if(c.scale > 15.4){
+        c.zoomed = true;
+        whitout.classList.add('on');
+        if(!c.opened){
+          c.opened = true;
+          setTimeout(()=>{ openDoc(); }, 450);
+        }
+      }
+    }
+  }
+
+  let lastT = 0;
+  function frame(now){
+    const t = (now - startT) / 1000;
+    const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+    lastT = now;
+    cards.forEach(c => { c.hero ? stepHero(c, t, dt) : stepFall(c, t, dt); apply(c, t); });
+    // 清理已落出且停止再生的背景卡，以及已离场的旧主卡
+    for(let i = cards.length - 1; i >= 0; i--){
+      const c = cards[i];
+      if(c.hero){
+        if(c.leaveDone && c.el.parentNode){ c.el.parentNode.removeChild(c.el); cards.splice(i, 1); }
+      } else if(c.gone && c.el.parentNode){
+        c.el.parentNode.removeChild(c.el); cards.splice(i, 1);
+      }
+    }
+    drawDust(t);
+    if(running) raf = requestAnimationFrame(frame);
+  }
+
+  // 主卡点击：贴镜变白、打开文档（话术/板评通用）
+  function bindHeroClick(hero){
+    hero.el.style.cursor = 'pointer';
+    hero.el.addEventListener('click', ()=>{
+      if(hero.leaving || hero.zoom) return;
+      hero.zoom = true;
+      hero.el.classList.add('rz-zoom-hide');
+    });
+  }
+
+  // 下滑切换：当前主卡缓慢落出，背景卡落完停止再生，板评卡从屏上落入停稳
+  let switching = false;
+  let finaling = false;
+  // 收尾：板评卡与所有背景卡同步下落直至消失，随后进入结尾页
+  function goFinale(){
+    if(finaling) return;
+    if(!scene.classList.contains('on')) return;
+    if(heroRef && (heroRef.zoom || heroRef.zoomed || heroRef.opened)) return;
+    finaling = true;
+    finaleMode = true;
+    if(rzHint) rzHint.textContent = '';
+    // 背景卡停止再生，落完即清
+    cards.forEach(c => { if(!c.hero) c.done = true; });
+    // 板评主卡进入缓慢离场（与背景卡几乎同时落完）
+    if(heroRef){
+      heroRef.leaving = true;
+      heroRef.baseX = heroRef.x;
+    }
+    // 等待主卡与背景卡都落出后，淡出第七页、弹出结尾页
+    setTimeout(()=>{
+      scene.classList.remove('on');
+      scene.setAttribute('aria-hidden','true');
+      const f = document.getElementById('finale');
+      if(f){ f.classList.add('on'); f.setAttribute('aria-hidden','false'); }
+    }, 2400);
+  }
+
+  function slideToBoard(){
+    if(switching) return;
+    if(!scene.classList.contains('on')) return;
+    if(heroRef && (heroRef.zoom || heroRef.zoomed || heroRef.opened)) return; // 贴镜/文档中不触发
+    switching = true;
+    // 底部文字回到最初那句
+    if(rzHint) rzHint.textContent = '轻点卡片 · 停留片刻';
+    // 旧背景卡停止再生，落完即清
+    cards.forEach(c => { if(!c.hero) c.done = true; });
+    // 当前主卡进入缓慢离场
+    if(heroRef){
+      heroRef.leaving = true;
+      heroRef.baseX = heroRef.x;
+    }
+    // 板评卡从屏上方落入
+    const board = makeHero('板评');
+    heroRef = board;
+    bindHeroClick(board);
+    cards.push(board);
+    // 背景同步补一批板评文字的卡片，像开场那样持续飘落（卡背仍为素材图）
+    for(let i = 0; i < 18; i++) cards.push(makeBack('板评'));
+    // 旧卡落出、背景清空后解除锁定
+    setTimeout(()=>{ switching = false; }, 2200);
+  }
+
+  // 任意位置下滑手势（第七页内）触发切换/收尾，touch 与鼠标拖拽都支持
+  let touchY0 = null;
+  function onStart(y){ touchY0 = y; }
+  function onMove(y){
+    if(touchY0 == null) return;
+    const dy = y - touchY0;
+    if(dy > 70){
+      // 板评文档退出后再下滑 → 收尾进结尾页；否则话术→板评切换
+      if(heroRef && heroRef.variant === '板评' && !heroRef.opened && !heroRef.zoom && !heroRef.zoomed){
+        goFinale();
+      } else {
+        slideToBoard();
+      }
+      touchY0 = null;
+    }
+  }
+  scene.addEventListener('touchstart', e => { onStart(e.touches[0].clientY); }, {passive:true});
+  scene.addEventListener('touchmove', e => { onMove(e.touches[0].clientY); }, {passive:true});
+  scene.addEventListener('touchend', ()=>{ touchY0 = null; });
+  // 鼠标拖拽兜底（桌面/无触摸环境）
+  let mouseY0 = null;
+  scene.addEventListener('mousedown', e => { mouseY0 = e.clientY; });
+  scene.addEventListener('mousemove', e => {
+    if(mouseY0 == null) return;
+    const dy = e.clientY - mouseY0;
+    if(dy > 70){
+      if(heroRef && heroRef.variant === '板评' && !heroRef.opened && !heroRef.zoom && !heroRef.zoomed){
+        goFinale();
+      } else {
+        slideToBoard();
+      }
+      mouseY0 = null;
+    }
+  });
+  window.addEventListener('mouseup', ()=>{ mouseY0 = null; });
+
+  function open(){
+    size();
+    stage.innerHTML = '';
+    cards = [];
+    initDust();
+    whitout.classList.remove('on');
+    for(let i = 0; i < 18; i++) cards.push(makeBack());
+    const hero = makeHero('话术');
+    heroRef = hero;
+    bindHeroClick(hero);
+    cards.push(hero);
+    scene.setAttribute('aria-hidden', 'false');
+    scene.classList.add('on');
+    startT = performance.now();
+    running = true;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(frame);
+  }
+
+  // 聊天页“进入下一幕” → 进入小卡飘落展示
+  const cNext = document.getElementById('cNext');
+  if(cNext){
+    cNext.addEventListener('click', ()=>{
+      const chat = document.getElementById('chat');
+      if(chat){ chat.classList.remove('on'); chat.setAttribute('aria-hidden','true'); }
+      open();
+    });
+  }
+
+  // 结尾页：复制联系方式（内容占位，稍后替换为真实号码/微信号）
+  const finaleCopy = document.getElementById('finaleCopy');
+  const CONTACT_TEXT = '团长 yan12242008\n副团 Myself--0121\n副团 x_x1314520kl\n高管 Love7qwq_';
+  if(finaleCopy){
+    finaleCopy.addEventListener('click', async ()=>{
+      let ok = false;
+      try{
+        await navigator.clipboard.writeText(CONTACT_TEXT);
+        ok = true;
+      }catch(e){
+        try{
+          const ta = document.createElement('textarea');
+          ta.value = CONTACT_TEXT;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        }catch(_){ ok = false; }
+      }
+      if(ok){
+        finaleCopy.classList.add('copied');
+        const old = finaleCopy.innerHTML;
+        finaleCopy.textContent = '✓ 已复制';
+        setTimeout(()=>{ finaleCopy.innerHTML = old; finaleCopy.classList.remove('copied'); }, 1600);
+      }
+    });
+  }
+})();
+</script>
+
+<script>
+/* ===================== 背景音乐 ===================== */
+(function(){
+  const bgm = document.getElementById('bgm');
+  const toggle = document.getElementById('musicToggle');
+  const panel = document.getElementById('musicPanel');
+  const volSlider = document.getElementById('mpVolume');
+  const volVal = document.getElementById('mpVolVal');
+  const switchRow = document.getElementById('mpSwitch');
+  const trackLabel = document.getElementById('mpTrack');
+  const trackList = document.getElementById('mpTrackList');
+
+  // 曲目列表（点切换歌曲气泡展开，点选切换；不标歌手）
+  const TRACKS = [
+    { name: '瞬 · 郑润泽', src: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cd0PbMfyBoFwUkxwxdhclCY9nId' },
+    { name: 'unamattina', src: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NxWobHlXYojdqBxUZUncf9nFnEg' }
+  ];
+  let trackIdx = 0;
+
+  // 音量 0–100，默认 45；持久化
+  let volume = 45;
+  try{ const v = parseInt(localStorage.getItem('zhuzu-vol'), 10); if(!isNaN(v)) volume = Math.max(0, Math.min(100, v)); }catch(e){}
+  const volToGain = v => v / 100;
+
+  // playing=true 表示目标为播放；图标始终跟随目标，真正出声由浏览器放行
+  let playing = true;
+
+  function fadeTo(target, dur){
+    const from = bgm.volume;
+    const t0 = performance.now();
+    function step(t){
+      const p = Math.min(1, (t - t0) / (dur * 1000));
+      bgm.volume = from + (target - from) * p;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // 图标：playing=true 显示“开”，false 显示“静音”
+  function syncIcon(){ toggle.classList.toggle('paused', !playing); }
+
+  // 真正起播并淡入；已在播放则忽略
+  function playNow(){
+    if(!playing) return;
+    bgm.volume = 0;
+    bgm.play().then(()=>{ fadeTo(volToGain(volume), 2.5); }).catch(()=>{});
+  }
+
+  // 打开链接立即尝试自动播放（浏览器允许就直接出声）
+  playNow();
+
+  // 被浏览器拦截时，用户在页面任意处第一次触摸即自动起播，无需先点音乐键
+  function unlock(){
+    if(bgm.paused && playing){ playNow(); }
+  }
+  document.addEventListener('pointerdown', unlock, {once:false});
+  document.addEventListener('touchstart', unlock, {once:false});
+  document.addEventListener('click', unlock, {once:false});
+
+  /* ---- 控制面板：长按音乐键 3 秒弹出 ---- */
+  let holdTimer = null;
+  let longFired = false;
+
+  function openPanel(){
+    panel.classList.add('on');
+    panel.setAttribute('aria-hidden','false');
+  }
+  function closePanel(){
+    panel.classList.remove('on');
+    panel.setAttribute('aria-hidden','true');
+  }
+  function togglePanel(){
+    panel.classList.contains('on') ? closePanel() : openPanel();
+  }
+
+  function startHold(e){
+    longFired = false;
+    holdTimer = setTimeout(()=>{
+      longFired = true;
+      openPanel();
+      if(navigator.vibrate) navigator.vibrate(15);
+    }, 1000);
+  }
+  function cancelHold(){
+    if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
+  }
+  toggle.addEventListener('pointerdown', startHold);
+  toggle.addEventListener('pointerup', cancelHold);
+  toggle.addEventListener('pointerleave', cancelHold);
+  toggle.addEventListener('pointercancel', cancelHold);
+
+  // 单击：开/静音；长按已触发弹出则不切换播放
+  toggle.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    if(longFired){ longFired = false; return; }
+    if(playing){
+      // 开 → 静音
+      playing = false;
+      syncIcon();
+      fadeTo(0, .6);
+      setTimeout(()=>{ bgm.pause(); }, 600);
+    }else{
+      // 静音 → 开
+      playing = true;
+      syncIcon();
+      playNow();
+    }
+  });
+
+  /* ---- 切换歌曲：点气泡展开曲目列表，点选切换 ---- */
+  function renderTrackActive(){
+    trackList.querySelectorAll('.mp-track-item').forEach((el,i)=>{
+      el.classList.toggle('active', i === trackIdx);
+    });
+  }
+  function loadTrack(i){
+    trackIdx = (i + TRACKS.length) % TRACKS.length;
+    const t = TRACKS[trackIdx];
+    trackLabel.textContent = t.name;
+    renderTrackActive();
+    bgm.src = t.src;
+    if(playing){
+      bgm.volume = 0;
+      bgm.play().then(()=>{ fadeTo(volToGain(volume), 1.2); }).catch(()=>{});
+    }
+  }
+  // 点切换歌曲气泡：展开/收起曲目列表
+  switchRow.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const open = trackList.classList.toggle('on');
+    trackList.setAttribute('aria-hidden', open ? 'false' : 'true');
+    switchRow.classList.toggle('expanded', open);
+  });
+  // 点列表项切换
+  trackList.querySelectorAll('.mp-track-item').forEach((el)=>{
+    el.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const i = parseInt(el.dataset.i, 10);
+      loadTrack(i);
+      trackList.classList.remove('on');
+      trackList.setAttribute('aria-hidden','true');
+      switchRow.classList.remove('expanded');
+    });
+  });
+  renderTrackActive();
+
+  /* ---- 音量滑块 0–100 ---- */
+  volSlider.value = volume;
+  volVal.textContent = volume;
+  function applyVolume(v){
+    volume = Math.max(0, Math.min(100, v));
+    volVal.textContent = volume;
+    try{ localStorage.setItem('zhuzu-vol', String(volume)); }catch(err){}
+    if(playing) bgm.volume = volToGain(volume);
+  }
+  volSlider.addEventListener('input', ()=>{ applyVolume(parseInt(volSlider.value, 10)); });
+
+  // 点面板外任意处收起面板
+  document.addEventListener('pointerdown', (e)=>{
+    if(!panel.classList.contains('on')) return;
+    if(panel.contains(e.target) || e.target === toggle || toggle.contains(e.target)) return;
+    closePanel();
+  });
+})();
+
+/* ===================== 深浅模式切换 ===================== */
+(function(){
+  const btn = document.getElementById('themeToggle');
+  function apply(light){
+    document.body.classList.toggle('light', light);
+    try{ localStorage.setItem('zhuzu-theme', light ? 'light' : 'dark'); }catch(e){}
+  }
+  let saved = null;
+  try{ saved = localStorage.getItem('zhuzu-theme'); }catch(e){}
+  apply(false); // 默认深色模式
+  btn.addEventListener('click', ()=>{
+    apply(!document.body.classList.contains('light'));
+  });
+})();
+
+/* ===================== 雪（深色） / 玻璃雨（浅色） ===================== */
+(function(){
+  const cvs = document.getElementById('snow');
+  const ctx = cvs.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  let darkFlakes = [];
+  let mist = [], streams = [], drops = [], air = [], splashes = [];
+  let raf = null;
+
+  function build(){
+    W = cvs.clientWidth;
+    H = cvs.clientHeight;
+    cvs.width = W * dpr;
+    cvs.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // 深色：普通白色点点
+    const fcount = Math.round(Math.min(220, Math.max(110, (W * H) / 5600)));
+    darkFlakes = [];
+    for(let i = 0; i < fcount; i++) darkFlakes.push(makeFlake(true));
+
+    // 浅色：玻璃底铺的薄雾小水珠
+    mist = [];
+    const mc = Math.round(Math.min(200, Math.max(100, (W * H) / 5500)));
+    for(let i = 0; i < mc; i++) mist.push(makeMist());
+
+    // 浅色：细窄蜿蜒下淌的雨痕
+    streams = [];
+    const stc = Math.round(Math.min(14, Math.max(6, W / 46)));
+    for(let i = 0; i < stc; i++) streams.push(makeStream(true));
+
+    // 浅色：贴在玻璃上的圆/椭圆水珠
+    drops = [];
+    const dc = Math.round(Math.min(60, Math.max(30, (W * H) / 11000)));
+    for(let i = 0; i < dc; i++) drops.push(makeDrop(true));
+
+    // 浅色：空中极弱雨丝
+    air = [];
+    const ac = Math.round(Math.min(24, Math.max(10, W / 18)));
+    for(let i = 0; i < ac; i++) air.push(makeAir(true));
+
+    splashes = [];
+  }
+
+  function makeFlake(spread){
+    const depth = Math.pow(Math.random(), 1.5);
+    const R = 3 + depth * 13 + (Math.random() < .06 ? Math.random() * 5 : 0);
+    return {
+      x: Math.random() * W,
+      y: spread ? Math.random() * H : -24,
+      R: R,
+      vy: 0.18 + depth * depth * 1.35,
+      sway: 0.3 + Math.random() * 1.1,
+      amp: 5 + depth * 18,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.14 + depth * 0.6,
+      depth: depth
+    };
+  }
+
+  function makeMist(){
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.4 + Math.random() * 1.0,
+      a: 0.07 + Math.random() * 0.12,
+      ph: Math.random() * Math.PI * 2,
+      sp: 0.2 + Math.random() * 0.5
+    };
+  }
+
+  function makeStream(spread){
+    return {
+      baseX: Math.random() * W,
+      y: spread ? Math.random() * H : -30 - Math.random() * 90,
+      speed: 0.45 + Math.random() * 0.7,
+      w: 0.4 + Math.random() * 0.5,
+      amp: 9 + Math.random() * 18,
+      ph: Math.random() * Math.PI * 2,
+      trail: 80 + Math.random() * 140,
+      a: 0.10 + Math.random() * 0.12
+    };
+  }
+
+  function makeDrop(spread){
+    // 圆或轻微椭圆，贴在玻璃上，不做拉长蝌蚪
+    const r = 1.8 + Math.random() * 2.6;
+    const squash = 0.85 + Math.random() * 0.3; // 横向略扁或略圆
+    return {
+      x: Math.random() * W,
+      y: spread ? Math.random() * H : -12,
+      r: r,
+      rx: r * squash,
+      ry: r * (2 - squash) * 0.95,
+      vy: 0.08 + Math.random() * 0.16,
+      drift: Math.random() * Math.PI * 2,
+      swayAmp: 0.4 + Math.random() * 0.9,
+      trail: [],
+      a: 0.4 + Math.random() * 0.3,
+      life: 260 + Math.random() * 300
+    };
+  }
+
+  function makeAir(spread){
+    return {
+      x: Math.random() * W,
+      y: spread ? Math.random() * H : -20,
+      len: 8 + Math.random() * 9,
+      speed: 18 + Math.random() * 22,
+      dx: 0.1 + Math.random() * 0.08,
+      a: 0.05 + Math.random() * 0.07
+    };
+  }
+
+  // 深色：普通白色点点雪花
+  function drawDark(time){
+    for(let i = 0; i < darkFlakes.length; i++){
+      const f = darkFlakes[i];
+      f.y += f.vy;
+      f.x += Math.sin(time * f.sway + f.phase) * 0.5 + 0.1 + f.depth * 0.16;
+
+      if(f.y - f.R > H + 24 || f.x > W + 30 || f.x < -30){
+        darkFlakes[i] = makeFlake(false);
+        continue;
+      }
+
+      const r = Math.max(0.7, f.R * 0.22);
+      if(r > 1.8){
+        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r * 3.2);
+        g.addColorStop(0, 'rgba(255,255,255,' + (f.alpha * 0.32).toFixed(3) + ')');
+        g.addColorStop(.55, 'rgba(255,255,255,' + (f.alpha * 0.10).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,255,255,' + f.alpha.toFixed(3) + ')';
+      ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // 雨痕：固定竖直位置，只向下流，不左右扭动
+  function streamX(s, y, time){
+    return s.baseX;
+  }
+
+  // 画一颗上尖下圆的水滴（挂在玻璃上），带细亮边与白高光
+  function drawBead(x, y, rx, ry, alpha){
+    // 水滴形：顶部尖、底部圆
+    ctx.beginPath();
+    ctx.moveTo(x, y - ry * 1.15);
+    ctx.bezierCurveTo(x - rx * 0.7, y - ry * 0.3, x - rx, y + ry * 0.4, x, y + ry);
+    ctx.bezierCurveTo(x + rx, y + ry * 0.4, x + rx * 0.7, y - ry * 0.3, x, y - ry * 1.15);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(120,130,142,0.07)';
+    ctx.fill();
+    // 细亮边（玻璃反光）
+    ctx.strokeStyle = 'rgba(150,160,172,' + Math.min(1, alpha * 0.55).toFixed(3) + ')';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+    // 内圈白反光
+    ctx.beginPath();
+    ctx.moveTo(x, y - ry * 0.9);
+    ctx.bezierCurveTo(x - rx * 0.55, y - ry * 0.2, x - rx * 0.72, y + ry * 0.3, x, y + ry * 0.78);
+    ctx.bezierCurveTo(x + rx * 0.72, y + ry * 0.3, x + rx * 0.55, y - ry * 0.2, x, y - ry * 0.9);
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(255,255,255,' + (alpha * 0.5).toFixed(3) + ')';
+    ctx.lineWidth = 0.4;
+    ctx.stroke();
+    // 左上高光点
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.arc(x - rx * 0.28, y - ry * 0.1, Math.max(0.4, Math.min(rx, ry) * 0.26), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 浅色：玻璃窗下雨（薄雾水珠 + 细窄雨痕 + 透明水珠）
+  function drawRain(time){
+    ctx.lineCap = 'round';
+
+    // 1. 空中竖直下落的雨丝
+    for(let i = 0; i < air.length; i++){
+      const a = air[i];
+      a.y += a.speed;
+      if(a.y - a.len > H + 10){
+        a.y = -20; a.x = Math.random() * W; continue;
+      }
+      ctx.strokeStyle = 'rgba(110,120,132,' + a.a.toFixed(3) + ')';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(a.x, a.y - a.len);
+      ctx.stroke();
+    }
+
+    // 2. 玻璃底铺的薄雾小水珠
+    for(let i = 0; i < mist.length; i++){
+      const m = mist[i];
+      const mx = m.x + Math.sin(time * m.sp + m.ph) * 0.5;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(120,130,142,' + m.a.toFixed(3) + ')';
+      ctx.arc(mx, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. 细窄蜿蜒下淌的雨痕（湿线，末端不挂大水滴）
+    for(let i = 0; i < streams.length; i++){
+      const s = streams[i];
+      s.y += s.speed;
+      if(s.y > H + 20){
+        s.baseX = Math.random() * W;
+        s.y = -30 - Math.random() * 60;
+        continue;
+      }
+      const n = 18;
+      for(let k = 0; k < n; k++){
+        const yy0 = s.y - s.trail * (k / n);
+        const yy1 = s.y - s.trail * ((k + 1) / n);
+        const x0 = streamX(s, yy0, time);
+        const x1 = streamX(s, yy1, time);
+        const t = k / n; // 0 = 末端, 1 = 上端
+        ctx.strokeStyle = 'rgba(110,120,132,' + (s.a * (1 - t * 0.85)).toFixed(3) + ')';
+        ctx.lineWidth = s.w * (1 - t * 0.4);
+        ctx.beginPath();
+        ctx.moveTo(x0, yy0);
+        ctx.lineTo(x1, yy1);
+        ctx.stroke();
+      }
+      // 湿线旁一道细白高光
+      for(let k = 0; k < n; k++){
+        const yy0 = s.y - s.trail * (k / n);
+        const yy1 = s.y - s.trail * ((k + 1) / n);
+        const x0 = streamX(s, yy0, time) + 0.4;
+        const x1 = streamX(s, yy1, time) + 0.4;
+        const t = k / n;
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.14 * (1 - t)).toFixed(3) + ')';
+        ctx.lineWidth = 0.35;
+        ctx.beginPath();
+        ctx.moveTo(x0, yy0); ctx.lineTo(x1, yy1); ctx.stroke();
+      }
+    }
+
+    // 4. 贴在玻璃上的圆/椭圆水珠，缓慢下滑留细痕
+    for(let i = 0; i < drops.length; i++){
+      const d = drops[i];
+      d.trail.push({x: d.x, y: d.y});
+      if(d.trail.length > 20) d.trail.shift();
+      d.life--;
+      d.y += d.vy;
+      // 完全竖直下落，不横向偏移
+      // d.x 保持不变
+
+      // 下滑留下的细短湿痕
+      const n = d.trail.length;
+      for(let k = 1; k < n; k++){
+        const p0 = d.trail[k - 1], p1 = d.trail[k];
+        const t = k / n;
+        ctx.strokeStyle = 'rgba(110,120,132,' + (0.05 + t * 0.10).toFixed(3) + ')';
+        ctx.lineWidth = 0.35 + t * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+      }
+
+      drawBead(d.x, d.y, d.rx, d.ry, d.a);
+
+      if(d.y > H + 8 || d.life <= 0){
+        splashes.push({x: d.x, y: Math.max(0, d.y - 4), r: d.r * 0.6, maxR: d.r * 2.2, life: 1});
+        drops[i] = makeDrop(false);
+      }
+    }
+
+    // 5. 落点扩散的淡水环
+    for(let i = splashes.length - 1; i >= 0; i--){
+      const p = splashes[i];
+      p.life -= 0.022;
+      p.r += (p.maxR - p.r) * 0.12;
+      if(p.life <= 0){ splashes.splice(i, 1); continue; }
+      ctx.strokeStyle = 'rgba(110,120,132,' + (p.life * 0.16).toFixed(3) + ')';
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  function frame(t){
+    ctx.clearRect(0, 0, W, H);
+    const light = document.body.classList.contains('light');
+    const time = t * 0.001;
+
+    if(light) drawRain(time);
+    else drawDark(time);
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(raf);
+    build();
+    raf = requestAnimationFrame(frame);
+  });
+
+  build();
+  raf = requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
